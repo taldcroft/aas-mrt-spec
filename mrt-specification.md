@@ -543,7 +543,7 @@ Note (3): Defined as the slope of the linear least squares fit to the
           3.6 - 8.0 micron SEDs in log{lambda} F_{lambda} vs log{lambda} space.
 --------------------------------------------------------------------------------
   1 03 28 39.09 +31 06 01.9                                          I*           1.35
-  2 03 28 40.11 +31 05 59.8 LkHa 270                                 II    2.10  0.04
+  2 03 28 40.11 +31 05 59.8 LkHa 270                                 II     2.10  0.04
 ```
 
 Points to notice: `DE-` is a one-byte column written as `17`, not `17-17`; `AK` and `Fit` are blank in row 1 and carry `?`; the `Class` note reference is the last word; no column has a limits block, because none of these quantities has a physical limit worth stating.
