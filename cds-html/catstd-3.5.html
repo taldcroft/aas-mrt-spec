@@ -1,0 +1,130 @@
+<HTML>
+
+
+
+<BODY BGCOLOR=ffffff><A NAME="ToC1"></A>
+<CENTER><H1>Standards for Astronomical Catalogues, Version 2.0 (<A HREF="catstd.pdf">pdf</A>)<BR>(February 2000)</H1></CENTER><HR NOSHADE><A NAME="ToC2"></A>
+<H2>3.5&#160;&#160;Lengthy Notes</H2>
+
+<P>
+<HR>
+
+<P>
+Lengthy explanations can hardly be inserted in the 
+	<B>Byte-by-byte Description</B> table;
+	such explanations are easier to read when they are
+	grouped at the end of the description table.
+	Two options are presently proposed:
+	<OL>
+
+	<P>
+<LI>an <I>*</I> at the very beginning of the <EM>short explanation</EM>
+		column indicates the existence of a note; 
+		this note is introduced at the end of the table by a 
+
+		<P>
+<B>Note on </B> <EM>label</EM><B>:</B> &#160;&#160;section header.
+		An example of this way is illustrated in 
+		the above figure
+
+<P>
+<HR>
+<PRE>
+Byte-by-byte Description of file: table1
+--------------------------------------------------------------------------------
+   Bytes Format  Units   Label    Explanations
+--------------------------------------------------------------------------------
+   1-  5  A5     ---     Cluster  Abell cluster designation
+   7- 22  A16    ---     Name    *Galaxy name
+  24- 25  I2     h       RAh      Right Ascension 1950 (hours)
+  27- 28  I2     min     RAm      Right Ascension 1950 (minutes)
+  30- 33  F4.1   s       RAs      Right Ascension 1950 (seconds)
+      35  A1     -       DE-      Declination 1950 (sign)
+  36- 37  I2     deg     DEd      Declination 1950 (degrees)
+  39- 40  I2     arcmin  DEm      Declination 1950 (minutes)
+  42- 43  I2     arcsec  DEs      Declination 1950 (seconds)
+  47- 51  F5.2   mag     B(0)     []? Integrated magnitude
+      52  A1     ---     n_B(0)  *[RMCPHK] Origin of B(0)
+  55- 59  I5     km/s    RV       Velocity
+  62- 64  I3     km/s    e_RV     Mean error on RV
+--------------------------------------------------------------------------------
+Note on Name:
+    Names with RA given with five digits are normally from
+    Zwicky catalogues; the other (with four digits in RA,
+    starting or not with the letter A) are anonymous
+    galaxies.
+Note on n_B(0):
+    C = CCD photometry (CfA redshift survey 1992)
+    H = Zwicky magnitude split by observers
+    K = Markarian catalogue of galaxies (1967)
+    M = MCG (Vorontsov-Velyaminov et al. 1962-68)
+    P = observer's eye estimate
+    R = RC1 (de Vaucouleurs &amp; de Vaucouleurs 1964)
+--------------------------------------------------------------------------------
+</PRE>
+<CENTER><CAPTION><B> A first alternative to write lengthy explanations </B></CAPTION></CENTER><BR>
+
+
+<P>
+<HR>
+	<LI>a parenthesed number representing a footnote number as the
+		very last word of the <EM>short explanation</EM> column;
+		the details are introduced at the end of the table by a
+		
+		<P>
+<B>Note <B>(<I>n</I>):</B></B> &#160;&#160;section header.
+		An example of this way is illustrated in 
+		the above <Figref>Note-num</Figref>
+<PRE>
+Byte-by-byte Description of file: table1
+--------------------------------------------------------------------------------
+   Bytes Format  Units   Label    Explanations
+--------------------------------------------------------------------------------
+   1-  5  A5     ---     Cluster  Abell cluster designation
+   7- 22  A16    ---     Name     Galaxy name (1)
+  24- 25  I2     h       RAh      Right Ascension 1950 (hours)
+  27- 28  I2     min     RAm      Right Ascension 1950 (minutes)
+  30- 33  F4.1   s       RAs      Right Ascension 1950 (seconds)
+      35  A1     -       DE-      Declination 1950 (sign)
+  36- 37  I2     deg     DEd      Declination 1950 (degrees)
+  39- 40  I2     arcmin  DEm      Declination 1950 (minutes)
+  42- 43  I2     arcsec  DEs      Declination 1950 (seconds)
+  47- 51  F5.2   mag     B(0)     []? Integrated magnitude
+      52  A1     ---     n_B(0)   [RMCPHK] Origin of B(0) (2)
+  55- 59  I5     km/s    RV       Velocity
+  62- 64  I3     km/s    e_RV     Mean error on RV
+--------------------------------------------------------------------------------
+Note (1): Names with RA given with five digits are normally from
+    Zwicky catalogues; the other (with four digits in RA, starting or
+    not with the letter A) are anonymous galaxies.
+Note (2):
+    C = CCD photometry (CfA redshift survey 1992)
+    H = Zwicky magnitude split by observers
+    K = Markarian catalogue of galaxies (1967)
+    M = MCG (Vorontsov-Velyaminov et al. 1962-68)
+    P = observer's eye estimate
+    R = RC1 (de Vaucouleurs &amp; de Vaucouleurs 1964)
+--------------------------------------------------------------------------------
+</PRE>
+<CENTER><CAPTION><B> A second alternative to write lengthy explanations </B></CAPTION></CENTER><BR>
+<HR>
+
+	<P>
+<LI>Finally, <B>Global Notes</B> can be used in the case 
+		where several tables are assigned the same remark.
+		Such global notes are simply refered as (<B>G<I>n</I></B>)
+		as the last word in the explanations of a column, and 
+		the corresponding lengthy note must be introduced by a
+		left-flushed text: <BR>
+		<TT>Global Notes:</TT>&#160;&#160;followed by the details of each of
+		the global notes:<BR>
+		<TT>Note (G1):</TT>&#160;&#160;<BR>
+		An example of the usage of global notes may be found for
+		catalog <A HREF="/viz-bin/Cat?IX/22">IX/22</A>.
+	</OL>
+
+<P>
+/srv/httpd/Pages/doc/catstd-3.5.htx
+
+<!-- ++Closing tex environment[1] 'BODY' -->
+</BODY></HTML>

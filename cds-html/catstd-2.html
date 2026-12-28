@@ -1,0 +1,257 @@
+<HTML>
+
+
+<BODY BGCOLOR="#ffffff">
+
+<A NAME="ToC1"></A>
+<CENTER><H1>The Catalogue Files &amp; Directories</H1></CENTER>
+
+<A NAME="ToC2"></A>
+<H2>2.1&#160;&#160;The Directory Tree</H2>	
+
+<P>
+Each catalogue available at CDS is made of several files stored
+in a <EM>directory</EM> of a Unix-like file system.
+
+<P>
+The directory tree naming conventions exactly follow the standards adopted
+at CDS in the mid 70's: astronomical catalogues have been
+assigned a chronological number in
+<EM>categories</EM> numbered I to IX (see <Tabref>tree</Tabref>)
+reflecting the main scientific interest of the catalogue;
+this numbering system is shared by
+the CDS and the participating Data centers, 
+mainly <A HREF="http://adc.gsfc.nasa.gov">NSSDC-ADC</A>
+(Astronomical Data Center
+ at NASA Space Science Data Center).
+
+<P>
+<CENTER><CAPTION><B> Directory Tree of Catalogues at CDS </B></CAPTION></CENTER><BR>
+<center> 
+<TABLE BORDER=1> 
+<TR><TD ALIGN=RIGHT NOWRAP><B>I/</B><EM>number</EM>  </TD> <TD ALIGN=LEFT NOWRAP>Astrometric Catalogues  	</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>II/</B><EM>number</EM> </TD><TD ALIGN=LEFT NOWRAP>Photometric  Catalogues (except Radio)	</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>III/</B><EM>number</EM> </TD><TD ALIGN=LEFT NOWRAP>Spectroscopic Catalogues 		</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>IV/</B><EM>number</EM>  </TD> <TD ALIGN=LEFT NOWRAP>Cross-Identifications			</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>V/</B><EM>number</EM>   </TD> <TD ALIGN=LEFT NOWRAP>Combined Data				</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>VI/</B><EM>number</EM>  </TD> <TD ALIGN=LEFT NOWRAP>Miscellaneous Catalogues			</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>VII/</B><EM>number</EM> </TD> <TD ALIGN=LEFT NOWRAP>Non-stellar Objects			</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>VIII/</B><EM>number</EM> </TD> <TD ALIGN=LEFT NOWRAP>Radio Catalogues				</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>IX/</B><EM>number</EM> </TD> <TD ALIGN=LEFT NOWRAP>High Energy Catalogues				</TD></TR>
+<TR><TD ALIGN=RIGHT NOWRAP><B>J/<EM>abbr</EM>/<EM>Volume</EM>/<EM>first_page</EM></B>   </TD> 
+	<TD ALIGN=LEFT NOWRAP>Publications ordered by Journals, with <EM>abbr</EM>: </TD></TR>
+	<TR><TD>&nbsp;</TD>	<TD ALIGN=LEFT NOWRAP><TABLE BORDER=0> <TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>A+A    </TD> <TD ALIGN=LEFT NOWRAP>A&amp;A	</TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>A+AS   </TD> <TD ALIGN=LEFT NOWRAP>A&amp;A <EM>Suppl.</EM>	</TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>AJ   </TD> <TD ALIGN=LEFT NOWRAP><EM>Astron. J.</EM>	</TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>ApJ   </TD> <TD ALIGN=LEFT NOWRAP><EM>Astrophys. J.</EM>	</TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>ApJS   </TD> <TD ALIGN=LEFT NOWRAP><EM>Astrophys. J., Suppl.</EM>	</TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>MNRAS  </TD> <TD ALIGN=LEFT NOWRAP><EM>Mon. Not. R. Astron. Soc.</EM></TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>PASP  </TD> <TD ALIGN=LEFT NOWRAP><EM>Publ. Astron. Soc. Pacific</EM> </TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>AZh  </TD> <TD ALIGN=LEFT NOWRAP><EM>Astron. Zhurnal</EM> (Russia)</TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>PAZh  </TD> <TD ALIGN=LEFT NOWRAP><EM>Pis'ma Astron. Zhurnal</EM> (Russia)</TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>AN   </TD> <TD ALIGN=LEFT NOWRAP><EM>Astronomische Nachrichten</EM> </TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>AcA   </TD> <TD ALIGN=LEFT NOWRAP><EM>Acta Astronomica</EM> </TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>BaltA </TD> <TD ALIGN=LEFT NOWRAP><EM>Baltic Astronomy </EM></TD></TR>
+		<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP>other </TD> <TD ALIGN=LEFT NOWRAP>Form
+			<B>J</B><B>/other/<EM>abbr</EM>/<EM>Volume</EM>.<EM>first_page</EM></B> </TD></TR>
+	 <TR VALIGN=BASELINE><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP>for other journals, <EM>abbr</EM> being written as the
+         bibcode
+	</TD></TR></TABLE>	</TD></TR>
+
+</TABLE>
+</center> 
+
+<P>
+The explosion of incoming catalogues from the beginning of
+1993 due to the electronic publication
+(see <A HREF="catstd-1.htx">Chapter 1</A>)
+lead us to introduce the <B>J</B> category:
+within this category, the catalogue designation 
+maps the reference of the published paper, e.g. 
+<TT>J/A+AS/97/729</TT> for the article published in A&amp;A <EM>Suppl.</EM>
+<B>97</B>, page 729.
+
+<P>
+Within this new <B>J</B> section, there is therefore no need for an agreement
+for the numbering of catalogues between data centers; finding out
+where a catalogue is stored, knowing its reference, is straightforward.
+But catalogues do not have to stay in this <B>J</B> section for ever:
+later, more ``consistent'' catalogues could be generated from
+one or several publications &#8212; typically a catalogue is created which
+is a merging of the results
+published as a set of several papers.
+
+<P>
+<A NAME="ToC3"></A>
+<H2>2.2&#160;&#160;File Naming Conventions</H2>	
+
+<P>
+All files making up the catalogue or publication are stored
+in a directory named according to the conventions described above. 
+A <EM>description file</EM>, which contains the required information
+needed to understand the origin and the contents of a catalogue,
+is named  <TT>ReadMe</TT>.
+The contents of this important file is described in <charef>std</charef>.
+
+<P>
+A file named <TT>=obsolete=</TT>, if existing, means that the catalogue
+	is obsolete &#8212; typically is an outdated version.
+	The contents of this file indicates which catalogue
+	can be used instead of the obsolete version.
+
+<P>
+Besides these 2 ``special'' files &#8212; <TT>ReadMe</TT> always present
+and <TT>=obsolete=</TT> existing only for outdated catalogues &#8212; 
+the <EM>data files</EM> are named according to the following rules:
+<OL>
+<LI>	filenames should be compatible with
+	MS-DOS limitations:
+	  filename is written <FONT COLOR='Blue'><EM>name</EM><B>.</B><EM>extension</EM></FONT>,
+	  with at most 8 characters for <EM>name</EM> and 3 characters for
+	  <EM>extension</EM>; only alphanumeric characters, plus the
+	  minus sign and the underscore, are allowed; 
+	  and case is not significant &#8212; filenames are normally
+	  displayed in <EM>lowercase letters only</EM>.
+
+	<P>
+
+<LI>for files corresponding to published material,
+	the  names are consistent with the published paper, and we use 
+	<TT>table<I>n</I><B>.</B><EM>extension</EM></TT>
+		to refer to the table numbered <I>n</I> in the published paper,
+	<TT>fig<I>n</I><B>.</B><EM>extension</EM></TT> for the figure numbered <I>n</I>, etc.
+<LI>if the rule above cannot be applied, we use mnemonic names
+	like <TT>main</TT>, <TT>catalog</TT>  or <TT>data</TT> for the main 
+	part of the catalogue,
+	<TT>refs</TT> for the references, <TT>notes</TT> for the notes, etc...
+<LI>the  <EM>extension</EM> is related to the <EM>format</EM> of the file, with
+	the following conventions:
+	<UL>
+	
+<LI>[<TT><B>.csv</B></TT>]	for files containing tabular data as
+				<EM>character-separated values</EM>
+				i.e. 
+				columns separated by a special character,
+				generally the semi-colon <B>;</B>
+				(see also the <TT><B>.tsv</B></TT> extension)
+	<LI>[<TT><B>.dat</B></TT>]	for files containing the data in plain 
+				ascii form. The exact structure of such
+				files &#8212; the column layout &#8212; is normally
+				described in the <TT>ReadMe</TT> file.
+			<LI>[<TT><B>.fit</B></TT>]	for <EM>FITS</EM> files 									<LI>[<TT><B>.fih</B></TT>]	for <EM>FITS headers</EM>, <EM>i.e.</EM>the top part of
+				<EM>FITS</EM> files containing the keywords
+				with embedded newlines. 									<LI>[<TT>.gif</TT>]	for data files containing images in <EM>GIF</EM>
+				format
+	<LI>[<TT>.jpg</TT>]	for data files containing images in <EM>JPEG</EM>
+				format
+	<LI>[<TT>.mpg</TT>]	for data files containing video sequences in
+				<EM>MPEG</EM> format
+	<LI>[<TT><B>.ori</B></TT>]	for the original files, when modifications
+				had to be performed and the original files
+				have to be available
+	<LI>[<TT><B>.pdf</B></TT>]	for Adobe's <EM>PDF</EM> format
+	<LI>[<TT><B>.ps </B></TT>]	for <EM>PostScript</EM> files
+	<LI>[<TT><B>.sam</B></TT>]	for <EM>samples</EM> files, when the whole
+				catalogue can't be stored in the FTP
+				directories. The total number of records is 
+				then indicated as the first number in the 
+				explanation. See e.g. the USNO Catalogue
+				(<A HREF="/viz-bin/Cat?I/252">I/252</A>)
+	<LI>[<TT><B>.sty</B></TT>]	for <EM>style files</EM> related to TeX or
+				LaTeX definitions.
+	<LI>[<TT><B>.tar</B></TT>]	for files in <EM>Tape ARchive</EM> format (Unix),
+				allowing many files to be archived as a
+				single file.
+	<LI>[<TT><B>.tgz</B></TT>]	for <EM>Gnu-zipped Tape ARchive</EM> format (Unix),
+				a short-hand of the <TT>.tar.gz</TT> suffix.
+	<LI>[<TT><B>.tex</B></TT>]	for files in plain TeX or in LaTeX.
+	<LI>[<TT><B>.txt</B></TT>]	for files containing text in plain 
+				ascii form.
+	<LI>[<TT><B>.tsv</B></TT>]	for files containing tabular data as 
+				<EM>tab-separated values</EM>, i.e. 
+				columns separated by the <EM>TAB</EM> character
+				(see also the <TT><B>.csv</B></TT> extension).
+	</UL>
+</OL>
+
+<P>
+Files may also be <EM>Unix&#8211;compressed</EM> or <EM>Gnu-zip compressed</EM>;
+a <TT>.Z</TT> suffix is appended to the filenames described above
+in case of Unix compression (the <EM>uncompress</EM> Unix program has
+to be used), and a <TT>.gz</TT> or <TT>.z</TT> in case of <EM>gzip</EM> compression
+(the <EM>gunzip</EM> public-domain program has to be applied).
+
+<P>
+Large files may also be cut into pieces, generally not larger
+than 10 Megabytes. In this case, a <EM>numeric</EM> suffix of 2 or 3
+digits can be added; an example can be found for the 
+<A HREF="ftp://cdsarc.cds.unistra.fr/pub/cats/I/259">Tycho-2 Catalogue</A>,
+where the data file was split into 20 parts
+named <TT>tyc2.dat.00</TT>, <TT>tyc2.dat.01</TT>, <I>&#x22C5;&#x22C5;&#x22C5;</I> <TT>tyc2.dat.19</TT>.
+
+<P>
+
+<A NAME="ToC4"></A>
+<H2>2.3&#160;&#160; Catalogue Subdirectories </H2> 
+It may happen that some catalogues contain a large number of files,
+as in Catalogue <A HREF="/viz-bin/Cat?III/166">III/166</A> which contains about 80 stellar spectra
+corresponding to some standard spectral types. These data files made
+of just 2-column tables were saved in a subdirectory named <TT>sp</TT>,
+and the characteristics of each of these 80 files containing spectra
+are summarized in a table named <TT>spectra.dat</TT> which is described
+in the <TT>ReadMe</TT> file. In other words, it is possible to describe
+files with a level of indirection, as  a table which 
+details characteristics of files stored in one or several subdirectories.
+
+<P>
+<A NAME="ToC5"></A>
+<H2>2.4&#160;&#160; Data files </H2> 
+<FONT COLOR='#006400'>
+   Data files in principle contain only the data, without titles,
+   headers, commments, etc. However introductory comments 
+   stored at the beginning of the data files being handy,
+   a possibility of specifying this feature has been added
+   in the  <A HREF="catstd-3.1.htx#ByteByByte">Byte-by-byte Description</A>.
+   Two possible ways exist for introductory comments in data files:
+   <OL>
+   <LI>by specifying a <EM>number of introductory lines</EM>,
+	e.g. the first 20 lines are comments.
+   <LI>by specifying a <EM>character used for introductory comments</EM>,
+	e.g. the first lines having a <B>#</B> as their leftmost character
+	represent introductory comments.
+   </OL>
+   Data files may also contain <EM>empty lines</EM> &#8211; empty lines are
+   ignored wherever they are in the file.
+</FONT>
+
+<P>
+<A NAME="ToC6"></A>
+<H2>2.5&#160;&#160; Index Files </H2>
+
+<P>
+A set of files 
+summarizing 
+the catalogues currently available at CDS
+is updated regularly (normally on a weekly basis):
+<UL>
+<LI><A HREF="ftp://cdsarc.u-strasbg.fr/pub/cats/cats.all"><TT>cats.all</TT></A>: lists all catalogues (flat ascii)
+<LI><A HREF="ftp://cdsarc.u-strasbg.fr/pub/cats/cats.lis"><TT>cats.lis</TT></A>: provides only basic information about each catalogue
+<LI><A HREF="ftp://cdsarc.u-strasbg.fr/pub/cats/cats.tex"><TT>cats.tex</TT></A>: is the LaTeX version used for publication in
+	the <makebox><EM>Bulletin d'Information du CDS</EM></makebox>
+<LI><A HREF="ftp://cdsarc.u-strasbg.fr/pub/cats/cats.dvi"><TT>cats.dvi</TT></A>: is the <EM>dvi</EM> translation of <TT>cats.tex</TT>
+	which can used for remote display <EM>e.g.</EM>via <EM>XMosaic</EM>
+<LI><A HREF="ftp://cdsarc.u-strasbg.fr/pub/cats/cats.new"><TT>cats.new</TT></A>: contains the same information as <TT>cats.all</TT>,
+	for catalogues acquired during the last month;
+</UL>
+
+<P>
+Note that a facility
+exists to query this index remotely: the <EM>findcat</EM> program,
+which is a part of the <EM>cdsclient</EM> package, described in the
+<EM>cdsclient</EM> package, described in <A HREF="catstd-4.htx">Chapter 4</A>.
+
+
+/srv/httpd/Pages/doc/catstd-2.htx
+
+<!-- ++Closing tex environment[1] 'BODY' -->
+</BODY></HTML>

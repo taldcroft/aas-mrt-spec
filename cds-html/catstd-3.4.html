@@ -1,0 +1,156 @@
+<HTML>
+
+
+
+<BODY BGCOLOR=ffffff><A NAME="ToC1"></A>
+<CENTER><H1>Standards for Astronomical Catalogues, Version 2.0 (<A HREF="catstd.pdf">pdf</A>)<BR>(February 2000)</H1></CENTER><HR NOSHADE><A NAME="ToC2"></A>
+<H2>3.4&#160;&#160;Optional Ranges and Data Checking specifications</H2>
+
+<P>
+<HR>
+
+	<P>
+The first <EM>word</EM> (i.e. set of characters followed by a blank)
+	of the explanation of a column
+	may specify <EM>validity checks</EM> to be performed about:
+	<OL>
+	<LI>the available <EM><A HREF="#range">range</A></EM> of the value in the column
+	<LI>the possibility of having unspecified  or <EM><A HREF="#NULL">NULL</A></EM>
+	values
+	<LI>the <EM><A HREF="#order">order</A></EM> of the values within the table
+		(increasing or decreasing order)
+	</OL>
+
+	<P>
+The three different checks have to be specified in this order:
+range, <EM>NULL</EM>, order, without any embedded blank.
+
+<P>
+All these checks are performed by the standalone program <EM>anafile</EM>
+detailed in <A HREF="https://github.com/cds-astro/cds.pyreadme/">anafile web page</A>. 
+<HR>
+<A NAME="range"></A>
+<A NAME="ToC3"></A>
+<H3>3.4.1&#160;&#160;Limits</H3>			 
+
+<P>
+Limits in a column can be specified in the <EM>explanation</EM> column,
+with values enclosed within square brackets <TT>[</TT> or <TT>]</TT>; the <EM>square bracket must be the first 
+character</EM> of the explanation if present. 
+The only 
+exception arises when an asterisk is present before the first square 
+bracket to indicate the presence of extended notes (<EM>see Notes</EM>).
+
+<OL>
+<LI>For an <EM>alphabetic</EM> column (<TT>A</TT>-format),
+the limits describe the valid <EM>character set</EM>,
+i.e. the list of valid characters in the column. As an example, an
+uncertainty column labelled <TT>u_lab</TT> with an <TT>A1</TT> format 
+may only contain a blank, a question mark or a colon (which is different
+from the default shown in <A HREF="catstd-3.3.htx">section 3.3</A>); this feature can be specified
+as follows:
+<PRE>
+      3   A1  ---  u_lab   [ :?] Uncertainty flag on parameter lab
+</PRE>
+The dash sign (<TT>-</TT>) may be used to specify consecutive characters,
+e.g. <TT>[A-F]</TT> for any character of the set <I>{A,B,C,D,E,F}</I>.
+
+<P>
+<LI>For a <EM>numeric</EM> column, the limits can be specified with two
+numbers separated by a comma or slash and enclosed in square brackets.
+The inclusion or non-inclusion of the limits as acceptable values
+follow the standard mathematical conventions, 
+i.e. an opening <TT>]</TT> bracket means that the lower value is excluded,
+a closing <TT>]</TT> bracket that the upper value is included.
+
+<P>
+As an example, the following specifies a parameter 
+<I> 350 &lt; &#955;&lt; 650</I> :
+<PRE>
+ 75- 80  F6.2  nm  lambda  ]350,650[ Wavelength
+</PRE>
+
+<P>
+Both limits are not required: to express that a value has to be strictly
+positive, use the expression ]0,]; the expression 
+[,0] specifies a negative or null value.
+	Writing <TT>[]</TT> is acceptable
+	when no range checking applies; this writing is required
+	if a <EM>not-NULL</EM> or a <EM>sorting order</EM> has to be specified.
+
+<P>
+When specified, limiting numbers should represent <EM>actual</EM> limits, 
+and not the
+range of all possible values which can be inferred from the format
+(e.g. <TT>[-999,9999]</TT> for an <TT>I4</TT> number).
+</OL>
+
+<P>
+Some labels have implicit limits, listed in the column <EM>Limits</EM>
+of the tables in <A HREF="catstd-3.3.htx">section 3.3</A>. These defaults 
+<EM>are overridden</EM> (for <EM>numeric</EM> columns only) by the 
+limits specified within square brackets in the <EM>description file</EM> :
+writing <EM>e.g.</EM><TT>[]</TT> as the first word of the explanation of a column
+labelled <TT>GLON</TT> removes the condition 
+<makebox><I>0 <=</I><TT>GLON</TT> <I> &lt; 360</I></makebox>.
+
+<P>
+<HR>
+<A NAME="NULL"></A>
+<A NAME="ToC4"></A>
+<H3>3.4.2&#160;&#160;<EM>NULL</EM> values</H3>	 
+A <EM>NULL</EM> or unspecified value is always indicated by setting
+all bytes of the column to <EM>blanks</EM><EM>(<B>Alternative</B>: using out-of-range values to specify <EM>NULL</EM>s
+&#8212; typically numbers made of <TT>9</TT>'s only &#8212;
+is required by some FORTRAN users. 
+)</EM>.
+The range or character set specification may be followed by the characters
+<UL>
+<LI>[<B>!</B>] (exclamation mark) indicates that a <EM>NULL</EM> value
+	is forbidden (<EM>i.e.</EM>the column can never be blank)
+<LI>[<B>?</B>] (question mark) indicates that a <EM>NULL</EM> value
+	is allowed (<EM>i.e.</EM>the column may be blank).
+<UL>
+	<LI>When the <B>?</B> is followed by the <B>=</B> sign and a numeric value 
+	without intervening space, the value is the alternative NULL 
+	value and is equivalent to the FITS TABLES extension TNULL keyword,
+	e.g. <TT>?=99.99</TT>
+        <LI><B>?=-</B> indicates than NULL values are specified with a list of '-'
+</UL>
+</UL>
+
+<P>
+The default rule is the following:
+<OL>
+<LI><EM>NULL</EM> value is allowed for an <EM>alphabetic</EM> column 
+	(<TT>A</TT>-format);
+<LI><EM>NULL</EM> value is not allowed for a <EM>numeric</EM> column 
+</OL>
+
+<P>
+
+<HR>
+<A NAME="order"></A>
+<A NAME="ToC5"></A>
+<H3>3.4.3&#160;&#160;Order</H3>		 
+Following the range, it is also possible to specify that this column
+is increasing or decreasing throughout the table. If <I>n</I> is the
+row number, the conventions are:
+<center>
+<TABLE BORDER=0>
+<TR><TD ALIGN=LEFT NOWRAP><B><I>+</I></B> </TD> <TD ALIGN=LEFT NOWRAP>the value in the column is <EM>strictly increasing</EM>,	</TD>
+	<TD ALIGN=LEFT NOWRAP><I> val(n+1) &gt; val(n)</I>	</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><B><I>+=</I></B> </TD> <TD ALIGN=LEFT NOWRAP>the value in the column is <EM>increasing</EM>:	</TD>
+	<TD ALIGN=LEFT NOWRAP><I> val(n+1) >=val(n)</I>	</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><B><I>&#8211;</I></B> </TD> <TD ALIGN=LEFT NOWRAP>the value in the column is <EM>strictly decreasing</EM>:	</TD>
+	<TD ALIGN=LEFT NOWRAP><I> val(n+1) &lt; val(n)</I>	</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><B><I>&#8211;=</I></B> </TD> <TD ALIGN=LEFT NOWRAP>the value in the column is <EM>decreasing</EM>:	</TD>
+	<TD ALIGN=LEFT NOWRAP><I> val(n+1) <=val(n)</I>	</TD></TR>
+</TABLE>
+</center>
+
+<P>
+/srv/httpd/Pages/doc/catstd-3.4.htx
+
+<!-- ++Closing tex environment[1] 'BODY' -->
+</BODY></HTML>

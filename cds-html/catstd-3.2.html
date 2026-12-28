@@ -1,0 +1,222 @@
+<HTML>
+
+
+
+<BODY BGCOLOR=ffffff><A NAME="ToC1"></A>
+<CENTER><H1>Standards for Astronomical Catalogues, Version 2.0 (<A HREF="catstd.pdf">pdf</A>)<BR>(February 2000)</H1></CENTER><HR NOSHADE><A NAME="ToC2"></A>
+<H2>3.2&#160;&#160;Standard of Catalogues: Units</H2>
+
+<HR>
+
+<P>
+The unit in which physical parameters are expressed is a fundamental 
+parameter which becomes especially important when
+data are to be compared, or used outside a specialized field of science &#8212;
+most physicists have never heard of astronomy-specific units.
+
+<P>
+Special care has been taken to try to use the standard SI units,
+and to convert if necessary the unit to such standards:
+for instance, we use the string 
+<TT>0.1nm</TT> to express Angstr&ouml;ms (&Aring;<I>=10<SUP>&#8211;10</SUP>m</I>),
+since the Angstr&ouml;m is a non-standard unit. 
+Another example is <TT>mW/m2 </TT>, the milliwatt per <I>m<SUP>2</SUP></I>,
+which is identical to  the CGS erg/cm<I><SUP>2</SUP></I>/s unit, which is not
+used outside our discipline.
+
+<P>
+Only simple power functions of physical units are accepted, which means
+that e.g. <TT>solMass</TT><I><SUP>3/2</SUP></I> (solar mass at a <I>3/2</I> power) 
+cannot be a valid unit.
+Some values are however traditionnally written in a 
+decimal logarithmic scale,
+and we introduced <B>bracketed units</B> like
+<TT>[solMass]</TT> to indicate <I>logM<SUB>&#x2609;</SUB></I> unit, i.e. a value representing
+solar masses expressed on a logarithmic scale.
+
+<P>
+The standard adopted here differs from the OGIP ones <EM>(
+OGIP memo 93-001 about ``Specification of Physical Units within OGIP FITS files"
+by Ian M. George &amp; Lorella Angelini, August 1993)</EM> for 
+the syntax of composite units (operator symbols), 
+and in the usage of math functions (only the square bracketted units,
+representing the <I>log</I> function is accepted here) and of obsolete CGS units 
+which are not avoided here;
+the basic symbols however agree.
+
+<P>
+<HR>
+<A NAME="ToC3"></A>
+<H3>3.2.1&#160;&#160;Syntax of Units </H3>
+The syntax of the unit expression is summarized by the following rules:
+
+<P>
+<UL>
+<labitem><B>Rule</B></labitem> <B>1</B>:
+	any unit is described by a <EM>single word</EM> &#8212; no space is allowed.
+	For instance, the Angstr&ouml;m is coded <TT>0.1nm</TT>, and never <TT>0.1 nm</TT>;
+	the kilometer-per-second is coded <TT>km/s</TT>, or <TT>km.s-1</TT>,
+	but never <TT>km&#160;/&#160;s</TT> or <TT>km&#160;s-1</TT>.
+
+<P>
+<labitem><B>Rule</B></labitem> <B>2</B>: the only allowed numerical factor is at the
+	very beginning of the Unit string. The
+	structure of the unit is therefore  the concatenation of
+	<FONT COLOR='Blue'><EM>factor</EM></FONT> and <FONT COLOR='Blue'><EM>unit_expression</EM></FONT>
+	and we will write the ``number of pixels per &Aring;" as
+	<TT>10pix/nm</TT>, and neither <TT>pix/0.1nm</TT> nor <TT>pix/(0.1nm)</TT>. 
+
+	<P>
+The numerical <EM>factor</EM> may include the letter <TT>x</TT>
+	for the multiplication, as <TT>1.5x10+11</TT> to express  the number
+	<I>1.5&#215;10<SUP>11</SUP></I>
+	
+<P>
+<labitem><B>Rule</B></labitem> <B>3</B>: The operators to express a compound unit are
+	<UL>
+	<labitem><B>/</B></labitem>  for the division &#8212; as in <TT>km/s</TT>
+	<labitem><B>.</B></labitem>  for the multiplication (the dot is however 
+			understood as a decimal point in the 
+			leading numerical factor) &#8212;
+			as in <TT>kW.h</TT>
+	<labitem></labitem> <EM>nothing</EM> for a power &#8212; as <TT>m2</TT> for <I>m<SUP>2</SUP></I>
+		or <TT>10+21</TT> for <I>10<SUP>21</SUP></I>.
+	</UL>
+	Note that <B><I>+</I></B> or <B><I>&#8211;</I></B> signs are not operators, but represent
+	the leading sign of numeric values.
+
+<P>
+<labitem><B>Rule</B></labitem> <B>4</B>: a simple (non-compound) unit is made of a
+	<EM>basic unit</EM> symbol,  eventually preceded
+	by a <EM>multiple prefix</EM>.
+</UL>
+
+<P>
+Among several possible expressions of a unit, it is 
+preferable to choose the shortest one; this leads also to prefer
+the division (<B>/</B>) to the multiplication of the inverse,
+e.g. prefer <TT>km/s</TT> to <TT>km.s-1</TT>.
+
+<P>
+<HR>
+<A NAME="ToC4"></A>
+<H3>3.2.2&#160;&#160;Basic symbols</H3>	
+ 
+
+
+<P>
+<CENTER><CAPTION><B>Basic Unit Symbols</B></CAPTION></CENTER><BR>
+<center> <TABLE BORDER=0> 
+        <TR><TD>&nbsp;</TD> <TH>Symbol </TH> <TH>Explanation </TH> <TH>Definition</TH></TR>  
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>&#8212; </TT> </TD> <TD ALIGN=LEFT NOWRAP>Unitless value </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>% </TT> </TD> <TD ALIGN=LEFT NOWRAP>Unitless value, in percent	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;2</SUP></I> </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>a</TT> </TD> <TD ALIGN=LEFT NOWRAP>year (also <TT>yr</TT>) </TD>  <TD ALIGN=LEFT NOWRAP><I>365.25d = 31.5576&#215;10<SUP>6</SUP>s</I> </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(b)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>A</TT>	</TD> <TD ALIGN=LEFT NOWRAP>Ampere	 </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>AU</TT> </TD> <TD ALIGN=LEFT NOWRAP>astronomical unit </TD><TD ALIGN=LEFT NOWRAP><I>1.49598&#215;10<SUP>11</SUP>m</I> </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>arcmin</TT> </TD> <TD ALIGN=LEFT NOWRAP>minute of arc </TD><TD ALIGN=LEFT NOWRAP><I>1/60</I> &#176;</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>arcsec</TT> </TD> <TD ALIGN=LEFT NOWRAP>second of arc </TD><TD ALIGN=LEFT NOWRAP><I>1/60</I> arcmin	</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(e)</I></FONT></TD>	 <TD ALIGN=LEFT NOWRAP><TT>barn</TT>	</TD> <TD ALIGN=LEFT NOWRAP>barn (cross-section) </TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;28</SUP></I> m<I><SUP>2</SUP></I> </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD>	 <TD ALIGN=LEFT NOWRAP><TT>bit</TT>	</TD> <TD ALIGN=LEFT NOWRAP>binary information unit (computer storage) </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD>	 <TD ALIGN=LEFT NOWRAP><TT>byte</TT>	</TD> <TD ALIGN=LEFT NOWRAP>byte (computer storage) </TD> <TD ALIGN=LEFT NOWRAP>8 bit </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>C</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Coulomb (electric charge) </TD>	<TD ALIGN=LEFT NOWRAP>A<I>&#x22C5;</I>s </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(b)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>cd</TT>	</TD> <TD ALIGN=LEFT NOWRAP>Candela (luminous intensity)	</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>ct</TT>	</TD> <TD ALIGN=LEFT NOWRAP>Count (events)		</TD></TR>
+       <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>D</TT> 	</TD> <TD ALIGN=LEFT NOWRAP>Debye </TD> <TD ALIGN=LEFT NOWRAP><I>(1/3)&#215;10<SUP>&#8211;29</SUP></I> C<I>&#x22C5;</I>m </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>d</TT> 	</TD> <TD ALIGN=LEFT NOWRAP>day 				</TD> <TD ALIGN=LEFT NOWRAP><I>24h = 86.4&#215;10<SUP>3</SUP>s</I> </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>deg</TT>  </TD> <TD ALIGN=LEFT NOWRAP>degree of arc (&#176;) </TD> <TD ALIGN=LEFT NOWRAP><I>&#960;/180</I> rad </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(e)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>eV</TT>	</TD> <TD ALIGN=LEFT NOWRAP>electron-Volt </TD> <TD ALIGN=LEFT NOWRAP><I>1.602177&#215;10<SUP>&#8211;19</SUP></I> J </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>F</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Farad (electric capacitance)	</TD> 	<TD ALIGN=LEFT NOWRAP>C/V </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(b)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>g</TT></TD> <TD ALIGN=LEFT NOWRAP>gram	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;3</SUP></I> kg	 </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>h</TT> </TD> <TD ALIGN=LEFT NOWRAP>hour of time (sideral if appropriate) </TD> <TD ALIGN=LEFT NOWRAP>3600s </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>H</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Henry (inductance)		</TD> <TD ALIGN=LEFT NOWRAP>Wb/A </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>Hz</TT>	</TD> <TD ALIGN=LEFT NOWRAP>Hertz	(frequency) </TD> <TD ALIGN=LEFT NOWRAP>s<I><SUP>&#8211;1</SUP></I> </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>J</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Joule (energy)    </TD>		<TD ALIGN=LEFT NOWRAP>N<I>&#x22C5;</I>m </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>Jy </TT> </TD> <TD ALIGN=LEFT NOWRAP>Jansky </TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;26</SUP></I> W/m<I><SUP>2</SUP></I>/Hz </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(b)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>K</TT>	</TD> <TD ALIGN=LEFT NOWRAP>Kelvin	 </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>lm</TT>	</TD> <TD ALIGN=LEFT NOWRAP>lumen (luminous flux)		</TD> <TD ALIGN=LEFT NOWRAP>cd<I>&#x22C5;</I>sr </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>lx</TT>	</TD> <TD ALIGN=LEFT NOWRAP>lux (illuminance)		</TD> <TD ALIGN=LEFT NOWRAP>lm/m<I><SUP>2</SUP></I> </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(b)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>m</TT>	</TD> <TD ALIGN=LEFT NOWRAP>metre		 </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>mag</TT> </TD> <TD ALIGN=LEFT NOWRAP>magnitudes </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>mas</TT> </TD> <TD ALIGN=LEFT NOWRAP>millisecond of arc </TD><TD ALIGN=LEFT NOWRAP><I>(&#960;/6.48)&#215;10<SUP>&#8211;8</SUP></I> rad </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>min</TT> </TD> <TD ALIGN=LEFT NOWRAP>minute of time (sideral if appropriate) </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(b)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>mol</TT>	</TD> <TD ALIGN=LEFT NOWRAP>mole		 </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>N</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Newton (force)    </TD> <TD ALIGN=LEFT NOWRAP>kg<I>&#x22C5;</I>m/s<I><SUP>2</SUP></I> </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>Ohm</TT> 	</TD> <TD ALIGN=LEFT NOWRAP>(<I>&#937;</I>) Ohm (electric resistance)	</TD> <TD ALIGN=LEFT NOWRAP>V/A </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>Pa</TT>	</TD> <TD ALIGN=LEFT NOWRAP>Pascal (pressure) </TD> <TD ALIGN=LEFT NOWRAP>N/m<I><SUP>2</SUP></I> </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(a)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>pc</TT> </TD> <TD ALIGN=LEFT NOWRAP>parsec </TD> <TD ALIGN=LEFT NOWRAP><I>3.0857 &#215;10<SUP>16</SUP>m</I></TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>pix</TT> </TD> <TD ALIGN=LEFT NOWRAP>pixel (image element)	</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(b)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>rad</TT>	</TD> <TD ALIGN=LEFT NOWRAP>radian (angle) </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(e)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>Ry</TT>	</TD> <TD ALIGN=LEFT NOWRAP>Rydberg (energy) </TD> 
+		<TD ALIGN=LEFT NOWRAP><I>(1/2) (2&#960;e<SUP>2</SUP>/hc)<SUP>2</SUP>m<SUB>e</SUB>c<SUP>2</SUP></I> = 13.60583 eV </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(b)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>s</TT>	</TD> <TD ALIGN=LEFT NOWRAP>second of time </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>S</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Siemens (electric conductance)</TD> 	<TD ALIGN=LEFT NOWRAP>A/V </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>solLum  </TT> </TD> <TD ALIGN=LEFT NOWRAP>Solar luminosity </TD> 	<TD ALIGN=LEFT NOWRAP><I>3.826&#215;10<SUP>26</SUP></I> W</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>solMass </TT> </TD> <TD ALIGN=LEFT NOWRAP>Solar mass </TD> 	<TD ALIGN=LEFT NOWRAP><I>1.989&#215;10<SUP>30</SUP></I> kg</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>solRad  </TT> </TD> <TD ALIGN=LEFT NOWRAP>Solar radius </TD> <TD ALIGN=LEFT NOWRAP><I>6.9599&#215;10<SUP>8</SUP></I> m</TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>Sun </TT> </TD> <TD ALIGN=LEFT NOWRAP>Unit referring to the Sun (e.g. abundances) </TD> <TD>&nbsp;</TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>sr</TT>	</TD> <TD ALIGN=LEFT NOWRAP>steradian	(solid angle) </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>T</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Tesla	(magnetic field intensity) </TD> <TD ALIGN=LEFT NOWRAP>Wb/m<I><SUP>2</SUP></I> </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>V</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Volts (electric potential) </TD>		<TD ALIGN=LEFT NOWRAP>W/A </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>W</TT>		</TD> <TD ALIGN=LEFT NOWRAP>Watt (power)      </TD>		<TD ALIGN=LEFT NOWRAP>J/s </TD></TR>
+      <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>Wb</TT>	</TD> <TD ALIGN=LEFT NOWRAP>Weber (magnetic flux)		</TD> <TD ALIGN=LEFT NOWRAP>V<I>&#x22C5;</I>s </TD></TR>
+<TR><TD ALIGN=LEFT NOWRAP><FONT SIZE='-1'><I>(c)</I></FONT></TD> <TD ALIGN=LEFT NOWRAP><TT>yr</TT> </TD> <TD ALIGN=LEFT NOWRAP>year (also <TT>a</TT>) </TD>  <TD ALIGN=LEFT NOWRAP><I>365.25d = 31.5576&#215;10<SUP>6</SUP>s</I> </TD></TR>
+</TABLE> </center> 
+
+The basic symbols listed include basic
+standard SI units <FONT SIZE='-1'><I>(b)</I></FONT>, the extensions listed
+by the IAU style book marked <FONT SIZE='-1'><I>(a)</I></FONT>, other frequent physical extensions <FONT SIZE='-1'><I>(e)</I></FONT>,
+and a few further extensions used at CDS <FONT SIZE='-1'><I>(c)</I></FONT>.
+
+<P>
+<HR>
+<A NAME="ToC5"></A>
+<H3>3.2.3&#160;&#160;Multiples</H3>		
+
+<P>
+<CENTER><CAPTION><B> Symbols used to express multiples and submultiples
+	</B></CAPTION></CENTER><BR>
+<center>  <TABLE BORDER=0>
+    <TR><TD ALIGN=LEFT NOWRAP><TABLE BORDER=0> 
+        <TR><TD>&nbsp;</TD> <TH>Symbol </TH> <TH>Explanation </TH> <TH>Value</TH></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>d</TT>	</TD> <TD ALIGN=LEFT NOWRAP>deci	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;1</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>c</TT>	</TD> <TD ALIGN=LEFT NOWRAP>centi	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;2</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>m</TT>	</TD> <TD ALIGN=LEFT NOWRAP>milli	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;3</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>u</TT>	</TD> <TD ALIGN=LEFT NOWRAP>micro (<I>&#181;</I>)	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;6</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>n</TT>	</TD> <TD ALIGN=LEFT NOWRAP>nano	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;9</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>p</TT>	</TD> <TD ALIGN=LEFT NOWRAP>pico	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;12</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>f</TT>	</TD> <TD ALIGN=LEFT NOWRAP>femto	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;15</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>a</TT>	</TD> <TD ALIGN=LEFT NOWRAP>atto	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;18</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>z</TT>	</TD> <TD ALIGN=LEFT NOWRAP>zepto	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;21</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>y</TT>	</TD> <TD ALIGN=LEFT NOWRAP>yocto	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>&#8211;24</SUP></I> </TD></TR> 
+    </TABLE> </TD><TD>&nbsp;</TD><TD>&nbsp;</TD><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TABLE BORDER=0> 
+        <TR><TD>&nbsp;</TD> <TH>Symbol </TH> <TH>Explanation </TH> <TH>Value</TH></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>da</TT>	</TD> <TD ALIGN=LEFT NOWRAP>deca	</TD> <TD ALIGN=LEFT NOWRAP><I>10</I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>h</TT>	</TD> <TD ALIGN=LEFT NOWRAP>hecto	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>2</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>k</TT>	</TD> <TD ALIGN=LEFT NOWRAP>kilo	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>3</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>M</TT>	</TD> <TD ALIGN=LEFT NOWRAP>mega </TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>6</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>G</TT>	</TD> <TD ALIGN=LEFT NOWRAP>giga	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>9</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>T</TT>	</TD> <TD ALIGN=LEFT NOWRAP>tera	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>12</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>P</TT>	</TD> <TD ALIGN=LEFT NOWRAP>peta	</TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>15</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>E</TT>	</TD> <TD ALIGN=LEFT NOWRAP>exa   </TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>18</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>Z</TT>	</TD> <TD ALIGN=LEFT NOWRAP>zetta   </TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>21</SUP></I> </TD></TR> 
+        <TR><TD>&nbsp;</TD> <TD ALIGN=LEFT NOWRAP><TT>Y</TT>	</TD> <TD ALIGN=LEFT NOWRAP>yotta   </TD> <TD ALIGN=LEFT NOWRAP><I>10<SUP>24</SUP></I> </TD></TR> 
+    </TABLE> 
+</TD></TR></TABLE> </center> 
+
+The standard SI multiple and submultiple prefixes can be used; 
+these are summarized in <Tabref>multiple</Tabref>. 
+Note that a single prefix can only be attached to a
+unit symbol, which means that e.g. <TT>mmas</TT> must not be used
+to designate a <I>&#181;</I>-arc-second, but rather <TT>uarcsec</TT>.
+
+<P>
+<HR>
+
+<P>
+See the <A HREF="http://vizier.cds.unistra.fr/cgi-bin/Unit"><EM>Unit Calculator</EM></A> 
+
+<P>
+/srv/httpd/Pages/doc/catstd-3.2.htx
+
+<!-- ++Closing tex environment[1] 'BODY' -->
+</BODY></HTML>

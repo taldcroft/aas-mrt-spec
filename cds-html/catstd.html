@@ -1,0 +1,78 @@
+<HTML>
+
+<head><TITLE>Standard for Astronomical Catalogues and Tables, Version Version 2.0 (<A HREF="catstd.pdf">pdf</A>)(February 2000)</TITLE>
+CDS.headStuff2</head>
+<body>Standard for Documentation of<BR>Astronomical Catalogues <div style="margin: 10">
+
+
+<P>
+
+
+
+<P>
+<div>
+<FONT SIZE='+1'>
+This document details the standards adopted for the documentation
+of astronomical catalogues in its version Version 2.0 (<A HREF="catstd.pdf">pdf</A>), dated February 2000. 
+<A HREF="submit.htx">A short overview</A> of the conventions, with some 
+tips on how to fill the <TT>ReadMe</TT> 
+file, is also available.
+</FONT></div>
+
+<P>
+The complete documentation is available as 
+<A HREF="catstd.pdf">PDF</A>
+or <A HREF="catstd.ps.gz">gzipped PostScript</A> file.
+
+<P>
+
+
+<FONT COLOR='#CD5B45'><A NAME="ToC1"></A>
+<H2>Contents of the Document</H2></FONT>
+<OL>
+<LI><A HREF="catstd-1.htx">Introduction: The Question of Standards</A>
+<LI><A HREF="catstd-2.htx">Catalogue Files &amp; Directories</A>
+<LI><TT>ReadMe</TT> file Contents 
+	<OL>
+	<LI><A HREF="catstd-3.1.htx">Structure of the ReadMe file</A>
+	<LI><A HREF="catstd-3.2.htx">The Units</A>
+	<LI><A HREF="catstd-3.3.htx">The Labels</A>
+	<LI><A HREF="catstd-3.4.htx">Optional Ranges and Data Checking specifications</A>:
+	<UL>
+		<LI>specifying a 
+			<A HREF="catstd-3.4.htx#range">range of allowed values</A>
+		<LI>specifying 
+			<A HREF="catstd-3.4.htx#NULL">NULL (unspecified) values</A>
+		<LI>specifying the <A HREF="catstd-3.4.htx#order">sort order</A>
+	</UL>
+	<LI><A HREF="catstd-3.5.htx">Lengthy Notes and Texts</A>
+	<LI><A HREF="catstd-3.6.htx">Transformation to FITS</A>
+	</OL>
+<LI><A HREF="catstd-4.htx">The cdsclient package</A> 
+<LI>	Selected <EM>Manual Pages</EM>
+	<UL>
+	<LI><A HREF="acut.htx">acut</A>, a utility which helps to rearrange columns
+		in a file
+	<LI><A HREF="trcol.htx">trcol</A>, a shorter utility to just remove or transform
+		columns in a file
+	<LI><B><A HREF="anafile.htx">anafile</A></B>, the program which checks that
+		the data conform to their description.<BR>
+	<LI><A HREF="tofits.htx">tofits</A>, a program which converts standardized files
+		into FITS tables.
+        <LI><A HREF="https://github.com/cds-astro/cds.pyreadme/">cdspyreadme</A> Python 
+                package dedicated for authors to build ReadMe and standardizes ASCII tables.
+	</UL>
+The corresponding programs (for Unix-like platforms) can be downloaded
+as the two  files  
+<A HREF="ftp://cdsarc.cds.unistra.fr/pub/sw/acut.tar.gz">acut.tar.gz</A>
+	for the programs acut and trcol
+<A HREF="http://cds.u-strasbg.fr/resources/doku.php?id=anafile">anafile package</A>
+	for the programs anafile and tofits.
+</OL>
+
+<P>
+
+
+<P>
+/srv/httpd/Pages/doc/catstd.htx
+</HTML>

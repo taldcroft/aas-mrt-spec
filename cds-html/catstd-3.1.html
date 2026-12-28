@@ -1,0 +1,345 @@
+<HTML>
+
+
+<BODY BGCOLOR=ffffff><A NAME="ToC1"></A>
+<CENTER><H1>Standards for Astronomical Catalogues, Version 2.0 (<A HREF="catstd.pdf">pdf</A>)<BR>(February 2000)</H1></CENTER><HR NOSHADE><A NAME="ToC2"></A>
+<H2>3.1&#160;&#160;Structure of the  <TT>ReadMe</TT> File</H2>
+<HR>
+
+<P>
+The <EM>Description File</EM>, named <TT>ReadMe</TT>,
+is aimed to provide all necessary information
+to locate the catalogue (authors, title, references, summary, etc...) and to 
+interpret its contents by automatic procedures.
+
+
+<P>
+<figure>
+<PRE>
+I/221               The Magellanic Catalogue of Stars - MACS (Tucholke+ 1996)
+================================================================================
+The Magellanic Catalogue of Stars - MACS
+     Tucholke H.-J., de Boer K.S., Seitter W.C.
+    &lt;Astron. Astrophys. Suppl. Ser., 119, 91-98 (1996)&gt;
+    &lt;The Messenger 81, 20 (1995)&gt;
+    =1996A&amp;AS..119...91T 
+    =1995Msngr..81...20D
+================================================================================
+ADC_Keywords: Magellanic Clouds ; Positional data
+
+Description:
+    The Magellanic Catalogue of Stars (MACS) is based on scans of ESO
+    Schmidt plates and contains about 244,000 stars covering large areas
+    around the LMC and the SMC. The limiting magnitude is B&lt;16.5m and the
+    positional accuracy is better than 0.5" for 99% of the stars. The
+    stars of this catalogue were screened interactively to ascertain that
+    they are undisturbed by close neighbours.
+
+
+File Summary:
+--------------------------------------------------------------------------------
+ FileName    Lrecl    Records    Explanations
+--------------------------------------------------------------------------------
+ReadMe          80          .    This file
+lmc.dat         52     175779    The Large Magellanic Cloud
+smc.dat         52      67782    The Small Magellanic Cloud
+--------------------------------------------------------------------------------
+
+Byte-by-byte Description of file: lmc.dat smc.dat
+--------------------------------------------------------------------------------
+   Bytes Format  Units   Label    Explanations
+--------------------------------------------------------------------------------
+   1- 12  A12    ---     MACS     Designation
+  14- 15  I2     h       RAh      Right Ascension J2000 , Epoch 1989.0 (hours)
+  17- 18  I2     min     RAm      Right Ascension J2000 (minutes)
+  20- 25  F6.3   s       RAs      Right Ascension J2000 (seconds)
+      27  A1     ---     DE-      Declination J2000 (sign)
+  28- 29  I2     deg     DEd      Declination J2000 , Epoch 1989.0 (degrees)
+  31- 32  I2     arcmin  DEm      Declination J2000 (minutes)
+  34- 38  F5.2   arcsec  DEs      Declination J2000 (seconds)
+      40  I1     ---     Npos     Number of positions used
+  42- 46  F5.2   mag     Mag      ?=99.00 Instrumental Magnitude
+                                        (to be used only in a relative sense)
+      48  I1     ---     PosFlag  [0,1] Position Flag   (0: ok,
+                                        1: internal error larger than 0.5")
+      50  I1     ---     MagFlag  [0,1] Megnitude Flag  (0: ok,
+                                        1: bad photometry or possible variable)
+      52  I1     ---  BochumFlag *[0] Bochum Flag
+--------------------------------------------------------------------------------
+Note on BochumFlag: 1 if in Bochum catalog of astrophysical information
+    on bright LMC stars) (yet empty)
+--------------------------------------------------------------------------------
+
+Author's address:
+    Hans-Joachim Tucholke    &lt;tucholke@astro.uni-bonn.de&gt;
+
+================================================================================
+(End)            Hans-Joachim Tucholke [Univ. Bonn]                  20-Nov-1995
+</PRE>
+<FONT SIZE='+0'>
+<CENTER><CAPTION><B></B></CAPTION></CENTER><BR> The <TT>ReadMe</TT> file of a catalogue 
+</FONT></figure>
+
+<P>
+An example of the <TT>ReadMe</TT> file of the catalogue I/221
+is given in the <Figref>ReadMe</Figref>.  
+The <EM>description file</EM> contains severals sections; as a general rule,
+<B>only <EM>section headers</EM> are left flushed, while the text is indented</B>
+&#8212; with the noticeable exceptions of the <EM>title</EM>,
+the file names in the <TT>File Summary</TT> section,
+and of <EM>Note headers</EM> (<A HREF="catstd-3.5.htx">section 3.5</A>). 
+No line in this <EM>description file</EM> can exceed 80 characters;
+it is moreover suggested to limit the textual parts to <EM>70 characters</EM>,
+such that a conversion to FITS could keep the text as <TT>COMMENT</TT>
+cards.
+
+<P>
+The <EM>description file</EM> contains the following parts:
+<OL>
+<LI>First line: catalogue designation, an abbreviated title 
+followed within parenthesis by the last name of the first author, 
+a + sign if there are multiple authors, and the year &#8212;
+	this information has to be condensed in a single line of 80
+	characters or less;
+
+<P>
+<LI>Full title(s), authors, and reference(s) of the catalogue.
+	Each title is left-adjusted (no indentation); 
+	the line(s) containing the authors' names are indented
+	(at least two blanks), and the bibliographic
+	reference is enclosed between angle brackets.
+	The standard SIMBAD/NED/ADS 19-byte bibliographical reference 
+	code(s) named <EM>BibCode</EM> <EM>(
+		see <EM>e.g.</EM>a description in the <B>SIMBAD User's Guide</B>, page 65,
+		or on the WWW page 
+		<A HREF="http://cds.cds.unistra.fr/simbad/refcode.html">http://cds.cds.unistra.fr/simbad/refcode.html</A>)</EM>
+	is introduced by an equal sign, as a word without embedded blank
+	of exactly 20 characters (with the equal sign).
+
+<P>
+<LI>The Keywords. 
+
+	<P>
+There are three categories of keywords:
+	<UL>
+	<LI><TT>Keywords:</TT>&#160;&#160;introduces the list of keywords
+		as in the printed publication
+	<LI><TT>ADC_Keywords</TT> introduces the list of 
+		data-related keywords, out of a 
+		<A HREF="ADCkwds.htx">controlled set</A> (see also
+		<A HREF="http://adc.gsfc.nasa.gov/adc/adc_keyword_index.html">examples at ADC</A>). Unlike the <TT>Keywords:</TT>&#160;&#160;set
+		which is generally related to the scientific goal of
+		a paper, the <TT>ADC_Keywords</TT> are stricly related
+		to the tabular material collected in the paper.
+	
+	<LI><TT>Mission_Name:</TT> &#160;&#160;
+	for data originated from satellite mission, this 
+	header precedes the satellite name.
+	
+	</UL>
+	Whatever the category, multiple keywords are separated by a
+	semicolon (<B>;</B>) or a dash (<B>-</B>) embedded in blanks.
+
+<P>
+<LI>A short description of the contents, the purpose and remarks 
+	of special importance 
+	of the catalogue introduced by 
+	<TT>Description:</TT>&#160;&#160;and/or
+	<TT>Abstract:</TT>&#160;&#160;
+	section headers;
+
+	<P>
+This description contains a plain ascii text; special symbols
+	are written with the the following conventions shared with data-base:
+	<UL>
+	<LI>exponents are within carrets (<TT>^</TT>) signs, e.g.
+		<I>x<SUP>2</SUP>+ y<SUP>2</SUP></I> is written x^2^+y^2^, and
+		indices are within underscores <TT>_</TT> like
+		<I>H<SUB>2</SUB>O</I> written H_2_O
+	<LI>special symbols can be written as text within braces,
+		like <TT>{delta}</TT> for <I>&#948;</I>,
+		<TT>{Delta}</TT> for <I>&#916;</I>,
+		<TT>{+/-}</TT> for <I>&#177;</I>, <TT>{prop.to}</TT> for <I>&#8733;</I>, ...
+		(i.e. mostly standard LaTeX type aliases)
+	</UL>
+
+
+<P>
+<LI><EM>(optional)</EM>&#160;&#160;The list of <EM>observed objects</EM> introduced by <TT>Objects:</TT>&#160;&#160;
+	only in the case where no data table contains the list and position of 
+	the astronomical objects observed or studied, as for example
+	in the study of a high-resolution spectrum of a single star.
+	Such a list is normally restricted to very few objects &#8211; less than
+	10 or 20 typically; when the list of objects is large, it is suggested
+	to store the list of objects with their positions in a dedicated
+	file named <TT>objects.dat</TT> or stars.dat described in a standard
+	way. 
+
+	<P>
+The structure for this list must follow the following template:
+
+<P>
+<PRE>
+Objects:
+    --------------------------------------------------
+      RA  (equinox)  DE     Name(s)
+    --------------------------------------------------
+    hh mm ss.s +dd mm ss    Name1 = Name1
+    --------------------------------------------------
+</PRE>
+
+	<P>
+The header line (the one with <TT>RA</TT>, <TT>DE</TT>, and the equinox)
+	should be aligned with the data, in order to give a measure
+	of the starting byte of the object designations (names).
+
+	<P>
+When each object in this list is related to a file,
+	the name of this file can be put within brackets at the end of
+	each line, as for instance in catalogue <A HREF="/viz-bin/Cat?J/MNRAS/301/1031">J/MNRAS/301/1031</A>.
+	
+
+
+
+<P>
+<LI>A list of the files making up the catalogue is introduced
+	by the <TT>File Summary:</TT>&#160;&#160;section header. This list includes
+	the following basic information for each file:
+	its <EM>name</EM>, its <EM>record length</EM> (length of the longest line),
+	the <EM>number of records</EM>, and a short <EM>title</EM> (caption).
+	<P>
+
+<P>
+<LI><EM>(optional)</EM>&#160;&#160;The list of related catalogues, data sets
+	or services are introduced by the <TT>See also:</TT>&#160;&#160;header. 
+	In this section, each catalog or service starts on a new line,
+	and is followed by a <EM>colon</EM> embedded in blanks, <EM>e.g.</EM>:
+
+<P>
+<PRE>
+See also:
+    J/A+AS/97/729 : O-rich stars in 1-20um range
+    http://machine/description.html : Detailed Description
+</PRE>
+	
+
+
+<P>
+<LI><EM>(optional)</EM>&#160;&#160;Due to the frequent difficulties
+	encountered the the <EM>nomenclature of astronomical objects</EM>,
+	a dedicated section introduced 
+	by the <TT>Nomenclature Notes:</TT>&#160;&#160;header
+	provides the necessary explanations in the peculiar conventions
+	used in this matter.
+	
+
+<P>
+<LI>A description explaining which are the columns of the
+	tables, how to get the values stored in these columns,
+	and what is their meaning is introduced by the 
+	<A NAME="ByteByByte"></A>
+	<TT>Byte-by-byte Description of file:</TT>&#160;&#160;section header.
+	<FONT COLOR='#006400'>
+	  This line may specify that data files include <EM>header lines</EM>
+	  which are not part of the data 
+	  (see <A HREF="catstd-2.htx#datafiles">section 2.4</A>);
+	  the existence of header lines can be specified either
+	  by a number (i.e. the first <I>n</I> lines of the files are not data),
+	  or by a character which introduces a comment
+	  (usually a hash <TT>#</TT>).
+	  The existence of header lines is specified
+	  in parentheses as e.g. <BR> 
+	  <TT>Byte-by-byte Description (12 headlines):</TT>&#160;&#160;
+	  or when header lines are introduced by a has sign:<BR>
+	  <TT>Byte-by-byte Description (# headlines):</TT>&#160;&#160;
+	</FONT>
+
+	<P>
+The description is presented as a five-column table
+	with the following elements:
+	<OL>
+
+	<P>
+<LI>the <EM>starting</EM> (from 1) and <EM>ending</EM> byte of a column,
+		separated by a dash <TT>-</TT>; 
+		this dash is however not required for
+		a single-byte column .
+
+	<P>
+<LI><EM>&agrave; la FITS</EM> format which specifies
+		how to interpret numbers or symbols, composed of
+		<UL>
+		<LI>a letter <B>A, I, F</B> or <B>E</B> 
+			indicating to intrepret the data as <B>A</B>scii text,
+			<B>I</B>nteger number, <B>F</B>loating-point number
+			with a fixed number of decimals, or a floating-point 
+			number written in <B>E</B>xponential notation
+		<LI>followed by a <EM>number</EM> indicating the width of 
+			the column in bytes,
+		<LI>eventually followed by a dot and a number 
+			indicating the number of decimal digits
+			(for <B>F</B> and <B>E</B> notations)
+										</UL>
+		This format could be preceded by an <EM>iteration factor</EM>
+		to designate an <EM>array</EM> of values all written with the
+		same format.
+
+
+	<P>
+<LI>the <EM>Unit</EM> in which the value is expressed;
+		unit standards are detailed below (<A HREF="catstd-3.2.htx">section 3.2</A>).
+		The symbol <TT>&#8212;</TT> indicates unitless values,
+		and the square brackets <B>[</B><EM>unit</EM><B>]</B>
+		indicates values tabulated as <EM>decimal logarithmic values</EM>.
+	
+	<P>
+<LI>a <EM>label</EM> or column header. Standard names
+		and name building rules are detailed in <A HREF="catstd-3.3.htx">section 3.3</A>.
+
+	<P>
+<LI>a short explanation of the contents of the column.
+		This last field may also specify:
+		<UL>
+		<LI>a set of valid characters
+		   for an alphabetical column, or limits for numeric columns:
+		   see <A HREF="catstd-3.4.htx">section 3.4</A>. 
+		<LI>whether the column is ordered: see <A HREF="catstd-3.4.htx">section 3.4</A>
+		<LI>whether blank (unspecified) numbers are allowed:
+			see <A HREF="catstd-3.4.htx">section 3.4</A>
+		<LI>a key to more detailed notes: see <A HREF="catstd-3.4.htx">section 3.4</A>
+		</UL>
+	</OL>
+
+
+<P>
+<LI><EM>(optional)</EM>&#160;&#160;Global notes &#8212; notes which apply to several
+	tables &#8212; are introduced by <TT>Note (G<I>n</I>):</TT>&#160;&#160;
+	<I>n</I> being the number of the global note referenced in the 
+	<TT>Byte-by-byte Description of file:</TT>&#160;&#160;sections.
+
+<P>
+<LI><EM>(optional)</EM>&#160;&#160;some other sections may exist when required, e.g. 
+	<TT>History;</TT>&#160;&#160;introduces notes about the modification
+	history, 
+	<TT>Acknowledgements:</TT>&#160;&#160;etc...
+
+<P>
+<LI><EM>(optional)</EM>&#160;&#160;The list of references is introduced
+	by the <TT>References:</TT>&#160;&#160;header; the 19-character <EM>BibCode</EM>
+	is used when possible, 
+		to enable an automatic link
+	to the existing Abstract Services like ADS.
+	
+
+<P>
+<LI>the very last line includes just the left-flushed word 
+	<TT>(End)</TT>, 
+	the name of the person who took care of the standardisation, and
+	the <EM>date</EM> of the last modification.
+</OL>
+
+<P>
+/srv/httpd/Pages/doc/catstd-3.1.htx
+
+<!-- ++Closing tex environment[1] 'BODY' -->
+</BODY></HTML>

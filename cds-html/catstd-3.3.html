@@ -1,0 +1,235 @@
+<HTML>
+
+
+
+<BODY BGCOLOR=ffffff><A NAME="ToC1"></A>
+<CENTER><H1>Standards for Astronomical Catalogues, Version 2.0 (<A HREF="catstd.pdf">pdf</A>)<BR>(February 2000)</H1></CENTER><HR NOSHADE><A NAME="ToC2"></A>
+<H2>3.3&#160;&#160;Labels</H2>
+<HR>
+
+<P>
+<CENTER><CAPTION><B> Conventions used for some <EM>labels</EM>
+	</B></CAPTION></CENTER><BR>
+<center><TABLE WIDTH="100%" BORDER=0>
+ 
+<TR VALIGN=BASELINE><TH WIDTH="15%">Symbol </TH> <TH WIDTH="66%">Explanation </TH> <TH>Default Limits</TH></TR> 
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>RAh</TT> </TD> <TD WIDTH="66%">Part of the right ascension expressed in <EM>hours</EM>  </TD> <TD ALIGN=LEFT NOWRAP><I>[0,24[</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>RAm</TT> </TD> <TD WIDTH="66%">Part of the right ascension expressed in <EM>minutes</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>[0,60[</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>RAs</TT> </TD> <TD WIDTH="66%">Part of the right ascension expressed in <EM>seconds</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>[0,60[</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>RAdeg</TT> </TD> <TD WIDTH="66%">Right ascension expressed in <EM>decimal degrees</EM> 
+	<EM>(<B>Alternative</B>: 	<TT>RAhms</TT> could be envisaged for a right ascension expressed
+	in sexagesimal with no embedded blanks and leading zeroes, <TT>RAbhms</TT>
+	for sexagesimal values with embedded blanks.
+	Such extensions would however require special interpretation by
+	FITS readers.
+	)</EM>
+	                                                   </TD> <TD ALIGN=LEFT NOWRAP><I>[0,360[</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>RArad</TT> </TD> <TD WIDTH="66%">Right ascension expressed in <EM>radians</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>[0,2&#960;[</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>RAsec</TT> </TD> <TD WIDTH="66%">Right ascension expressed in <EM>seconds</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>[0,86400[</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>DE-</TT> </TD> <TD WIDTH="66%"><EM>Sign</EM> of declination </TD> <TD ALIGN=LEFT NOWRAP><TT>[+-]</TT> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>DEd</TT> </TD> <TD WIDTH="66%">Part of the declination expressed in  <EM>degrees</EM></TD> <TD ALIGN=LEFT NOWRAP><I>[0,90]</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>DEm</TT> </TD> <TD WIDTH="66%">Part of the declination expressed in  <EM>arc minutes</EM></TD> <TD ALIGN=LEFT NOWRAP><I>[0,60[</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>DEs</TT> </TD> <TD WIDTH="66%">Part of the declination expressed in  <EM>arc seconds</EM></TD> <TD ALIGN=LEFT NOWRAP><I>[0,60[</I></TD></TR> 
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>DEdeg</TT> </TD> <TD WIDTH="66%">Declination expressed in <EM>decimal degrees</EM> 
+    <EM>(<B>Alternative</B>: 	<TT>DEdms</TT> could be envisaged for a declination expressed
+	in sexagesimal with no embedded blanks and leading zeroes, <TT>DEbdms</TT>
+	for sexagesimal values with embedded blanks; questions similar to the
+	<TT>RAhms</TT> note have to be addressed.
+	)</EM>
+	                                               </TD> <TD ALIGN=LEFT NOWRAP><I>[&#8211;90,+90]</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>DErad</TT> </TD> <TD WIDTH="66%">Declination expressed in <EM>radians</EM> </TD> 
+		<TD ALIGN=LEFT NOWRAP><I>[&#8211;&#960;/2,+&#960;/2]</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>DEsec</TT> </TD> <TD WIDTH="66%">Declination expressed in <EM>arcsec</EM></TD> <TD ALIGN=LEFT NOWRAP><I>[&#8211;324000,+324000]</I></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>PosErr</TT> </TD> <TD WIDTH="66%">Position mean error	</TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>dRA</TT>&#160;&#160;<TT>dDE</TT>  </TD> <TD WIDTH="66%">Difference in Right Ascension or Declination  </TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>oRA</TT>&#160;&#160;<TT>oDE</TT>  </TD> <TD WIDTH="66%">Offset  from a reference position in R.A. or Dec. </TD><TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>ELON</TT> </TD> <TD WIDTH="66%">ecliptic longitude </TD> <TD ALIGN=LEFT NOWRAP><I>[0,360[</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>ELAT</TT> </TD> <TD WIDTH="66%">ecliptic latitude </TD> <TD ALIGN=LEFT NOWRAP><I>[&#8211;90,+90]</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>GLON</TT> </TD> <TD WIDTH="66%">galactic longitude </TD> <TD ALIGN=LEFT NOWRAP><I>[0,360[</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>GLAT</TT> </TD> <TD WIDTH="66%">galactic latitude </TD> <TD ALIGN=LEFT NOWRAP><I>[&#8211;90,+90</I></TD></TR> 
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Epoch</TT> </TD> <TD WIDTH="66%">Epoch &#8212; write <TT>Ep-1900</TT> for a year with 1900 offset </TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>plx</TT> </TD> <TD WIDTH="66%">Parallax </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>pmRA</TT> </TD> <TD WIDTH="66%">Proper motion in Right Ascension </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>pmDE</TT> </TD> <TD WIDTH="66%">Proper motion in Declination </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>pmX</TT> </TD> <TD WIDTH="66%">Proper motion along <I>X</I> direction </TD></TR> 
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Seq</TT> </TD> <TD WIDTH="66%">a Sequential number used e.g. to number the objects </TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Name</TT> </TD> <TD WIDTH="66%">the main name of an object or feature  </TD> <TD>&nbsp;</TD></TR> 
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Diam</TT> </TD> <TD WIDTH="66%">Diameter &#8211; or <TT>MajDiam</TT> and <TT>MinDiam</TT>  </TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Axis</TT> </TD> <TD WIDTH="66%">Half Diameter &#8211; also <TT>MajAxis</TT> and <TT>MinAxis</TT>  </TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>PA</TT> </TD> <TD WIDTH="66%">Position Angle, normally North to East </TD> <TD ALIGN=LEFT NOWRAP><I>[0,360[</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Rad</TT> </TD> <TD WIDTH="66%">Radius  </TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>HRV</TT> </TD> <TD WIDTH="66%">Heliocentric Radial velocity </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>RVel</TT> </TD> <TD WIDTH="66%">Radial velocity </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Sep</TT> </TD> <TD WIDTH="66%">Separation (anglular or linear) </TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>SpType</TT> </TD> <TD WIDTH="66%">Spectral type </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>MType</TT> </TD> <TD WIDTH="66%">Morphological type </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Vmag</TT> </TD> <TD WIDTH="66%">Magnitude (apparent) in V filter </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>VMag</TT> </TD> <TD WIDTH="66%">Absolute Magnitude in V filter </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Kmag</TT> </TD> <TD WIDTH="66%">Magnitude (apparent) in K filter ...</TD></TR>
+
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Sp+Index</TT> </TD> <TD WIDTH="66%">Spectral index (<I>&#945;</I> in relation <I>S(&#957;) = &#957;<SUP>&#945;</SUP></I>) </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Sp-Index</TT> </TD> <TD WIDTH="66%">Spectral index (<I>&#945;</I> in relation 
+	<I>S(&#957;) = &#957;<SUP>&#8211;&#945;</SUP></I>)</TD></TR> 
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>BibCode</TT> </TD> <TD WIDTH="66%">The 19-digit 
+        bibcode </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP WIDTH="15%"><TT>Text</TT> </TD> <TD WIDTH="66%">Free-format text like list of authors, titles...</TD></TR>
+
+</TABLE></center> 
+
+<P>
+<P>
+Remember that a <EM>label</EM> is always a single word: it cannot 
+contain any embedded blank or space. 
+Other characters are in principle
+accepted, e.g. parentheses or other punctuation signs, with the following
+restrictions:
+<UL>
+<LI>the characters&#160;&#160;<TT>$ @ ! ` \ ^ ~  &amp; </TT>
+	are not accepted in a label
+<LI>the first character of a label can't be one of the symbols&#160;&#160;
+	<TT>+ - * / = . # _ ' " | </TT>
+<LI>the last character of a label can't be one of the symbols&#160;&#160;
+	<TT>, ; </TT>
+<LI>the various kinds of parentheses and brackets&#160;&#160;<TT>
+	( ) [ ] { }</TT>, when used, 
+	must be balanced
+<LI>a label can't be made of digits only
+<LI>a single-character label must be alphabetic.
+<LI>the label <TT>&#8212;</TT> is used for filling bytes, like the colon
+	fond sometimes between the hours and minutes, or a <TT>x</TT>
+	existing between the major and minor axises of a galaxy.
+</UL>
+
+<P>
+Some commonly used labels are presented in <Tabref>label</Tabref>.
+This table is not an exhaustive list of all possible column labels;
+it merely represents the standards adopted for the most common
+columns headings &#8212; like celestial coordinates, times and dates, 
+and some of the most frequently found parameters.
+	The <A HREF="http://vizier.cds.unistra.fr"><FONT FACE='sans-serif'>VizieR</FONT></A> 
+	service 	contains all definitions of all colums; these definitions
+	are stored in the 
+	<Acgi VizieR-3?-source=METAcol><B>METAcol</B> 
+	(field meta-data)
+	table which can be queried
+	like any of the tables accessible in <FONT FACE='sans-serif'>VizieR</FONT>.
+	For instance, finding the columns having <EM>oscillator strength</EM>
+	in their explanation can be found by entering the constraint
+	<TT>*oscillator strength*</TT> (the <TT>*</TT> matches any number of characters)
+	in the <EM>explain</EM> field of the <EM>METAcol</EM>
+
+<P>
+Some comments on the labels defined in <Tabref>label</Tabref>:
+<UL>
+<LI><B>unicity</B> principle: two columns can't have the same label
+	in a table (the <TT>&#8212;</TT> label however can be present several times).
+	When a table contains for instance the equatorial position in 
+	two different systems, B1950 and J2000, choose the labels 
+	<TT>RAh</TT> ...<TT>DEs</TT> for the basic (original) position,
+	and choose another set of names, e.g. <TT>RA1950h</TT> ...<TT>DE1950s</TT>
+	for the other set of positions.
+
+<P>
+<LI>Julian dates should be <B>complete</B> &#8211; no truncated Julian
+	date, no Modified Julian Date (MJD) which are the source
+	of many confusions.
+
+<P>
+<LI>The following <EM>suffix</EM>es can be appended to a label 
+	to designate the  components of time or angle:
+
+	<P>
+<TABLE BORDER=0>
+	<TR><TD ALIGN=LEFT NOWRAP><TT>.Y</TT> </TD> <TD ALIGN=LEFT NOWRAP>Year part (in order to avoid any ambiguity,
+		the year should include all 4 digits) </TD></TR>
+	<TR><TD ALIGN=LEFT NOWRAP><TT>.M</TT> </TD> <TD ALIGN=LEFT NOWRAP>Month name or number in range <I>[1&#x22C5;&#x22C5;&#x22C5;12]</I> </TD></TR>
+	<TR><TD ALIGN=LEFT NOWRAP><TT>.D</TT> </TD> <TD ALIGN=LEFT NOWRAP>Day number in month 
+		(2 digits, range <I>[1&#x22C5;&#x22C5;&#x22C5;31]</I>) or 
+		year (3 digits, range <I>[1&#x22C5;&#x22C5;&#x22C5;366]</I>)</TD></TR>
+	<TR><TD ALIGN=LEFT NOWRAP><TT>.h</TT> </TD> <TD ALIGN=LEFT NOWRAP>Hour (range <I>[0&#x22C5;&#x22C5;&#x22C5;24[</I>) </TD></TR>
+	<TR><TD ALIGN=LEFT NOWRAP><TT>.m</TT> </TD> <TD ALIGN=LEFT NOWRAP>Minutes (range <I>[0&#x22C5;&#x22C5;&#x22C5;60[</I>)) </TD></TR>
+	<TR><TD ALIGN=LEFT NOWRAP><TT>.s</TT> </TD> <TD ALIGN=LEFT NOWRAP>Seconds (range <I>[0&#x22C5;&#x22C5;&#x22C5;60[</I>)) </TD></TR>
+	<TR><TD ALIGN=LEFT NOWRAP><TT>.d</TT> </TD> <TD ALIGN=LEFT NOWRAP>Degrees (range <I>[0&#x22C5;&#x22C5;&#x22C5;360[</I>) </TD></TR>
+	</TABLE>
+	For instance, the various components of an observation date and
+	time can be labelled <TT>Obs.Y</TT>, <TT>Obs.Y</TT>, <TT>Obs.M</TT>, 
+	<TT>Obs.D</TT>, <TT>Obs.h</TT>, <TT>Obs.m</TT>.
+
+<P>
+<LI>remember that labels are normally written at the top of
+	each column; very long names should be avoided, especially
+	for short (a couple of bytes) columns
+<LI>... but names should however not be too cryptic !
+<LI>Columns containing file names should contain <TT>file</TT> 
+	or <TT>File</TT> in their labels &#8211; e.g. <TT>FITSfile</TT> to indicate
+	an associated image in FITS format
+</UL>
+
+<P>
+<HR>
+
+<P>
+A parameter has frequently associated values, and we have adopted
+the rule of association with the <EM>one-letter-underscore prefix</EM>:
+if a column is obviously associated to another one &#8212; typically
+mean errors or uncertainty flags &#8212; we use one of the 
+<EM>underscore prefixes</EM> listed in <Tabref>prefix</Tabref>.
+
+<P>
+<P>
+<CENTER><CAPTION><B> Conventions used for     label <EM>prefixes</EM>
+	</B></CAPTION></CENTER><BR>
+<center> <TABLE BORDER=0> 
+<TR VALIGN=BASELINE><TH>Symbol </TH> <TH WIDTH="65%">Explanation </TH> <TH>Default Limits </TH></TR> 
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>a_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>aperture</EM> used for
+		parameter <EM>label</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>B_<EM>label</EM></TT> </TD> <TD WIDTH="65%">for an <EM>upper bound</EM> (maximal value)
+		on  parameter <EM>label</EM> </TD><TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>b_<EM>label</EM></TT> </TD> <TD WIDTH="65%">for a <EM>lower bound</EM> (minimal value)
+		on  parameter <EM>label</EM> </TD><TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>D_<EM>label</EM></TT> </TD> <TD WIDTH="65%">for a <EM>difference</EM> (<I>&#916;</I>)
+		on  parameter <EM>label</EM> (e.g. <EM>(O-C)</EM></TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>d_<EM>label</EM></TT> </TD> <TD WIDTH="65%">for a number of degrees of freedom
+		or for number of digits on 
+		parameter <EM>label</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>&gt;0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>E_<EM>label</EM></TT> </TD> <TD WIDTH="65%">mean error (upper limit) 
+		on parameter <EM>label</EM> 		</TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>e_<EM>label</EM></TT> </TD> <TD WIDTH="65%">mean error (<I>&#963;</I>) 
+		on parameter <EM>label</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>f_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>flag</EM>
+		on parameter <EM>label</EM> </TD>  <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>L_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>Likelihood</EM>  
+		on parameter <EM>label</EM> </TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>l_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>limit flag</EM>  
+		on parameter <EM>label</EM> </TD> <TD ALIGN=LEFT NOWRAP><TT>[&lt;&gt;]</TT></TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>m_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>multiplicity index</EM>  
+		on parameter <EM>label</EM> to resolve ambiguities </TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>n_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>note</EM> (remark) 
+		on parameter <EM>label</EM> </TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>o_<EM>label</EM></TT> </TD> <TD WIDTH="65%">number of <EM>observations</EM> 
+		on parameter <EM>label</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>q_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>quality</EM> 
+		on parameter <EM>label</EM> </TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>r_<EM>label</EM></TT> </TD> <TD WIDTH="65%">reference (source) for parameter <EM>label</EM> </TD> <TD>&nbsp;</TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>s_<EM>label</EM></TT> </TD> <TD WIDTH="65%">dispersion (<I>&#963;</I>) 
+		on parameter <EM>label</EM> (the <I>&#963;</I> of a mean of N values
+		is asymptotically equal to the dispersion divided by 
+		<I>sqrt(N)</I>)</TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>u_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>uncertainty flag</EM> 
+		on parameter <EM>label</EM> </TD> <TD ALIGN=LEFT NOWRAP><TT>[ :]</TT> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>w_<EM>label</EM></TT> </TD> <TD WIDTH="65%"><EM>weight</EM>  of parameter <EM>label</EM> </TD> <TD ALIGN=LEFT NOWRAP><I>>=0</I> </TD></TR>
+<TR VALIGN=BASELINE><TD ALIGN=LEFT NOWRAP><TT>x_<EM>label</EM></TT> </TD> <TD WIDTH="65%">unit in which parameter <EM>label</EM> is
+	expressed </TD>  <TD>&nbsp;</TD></TR>
+</TABLE> </center> 
+
+<P>
+Usual mathematical functions may be specified in the <EM>label</EM>,
+with parentheses or a dot; for instance, the logarithm of the effective
+temperature could be labelled  <TT>log(Te)</TT> or <TT>log.Te</TT>.
+<HR>
+
+<P>
+/srv/httpd/Pages/doc/catstd-3.3.htx
+
+<!-- ++Closing tex environment[1] 'BODY' -->
+</BODY></HTML>

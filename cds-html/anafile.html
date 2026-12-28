@@ -1,0 +1,337 @@
+<HTML>
+<HTML>
+<head><TITLE>anafile</TITLE>
+CDS.headStuff2</head>
+<body>anafile <div style="margin: 10">
+
+<!-- Macro can't be changed: \ifhtx -->
+	
+
+<P><FONT SIZE='+2'><B>anafile (1)</B> &#160;&#160;&#160;&#160;analyze a file and print statistics.</FONT> &#160;&#160;&#160;&#160;(V7.2 (January 2007))<P><HR><DL>
+
+<DT><B>Syntax</B><DD>     <B>anafile</B> [<B>&#8211;v|&#8211;q</B>] [<B>&#8211;l</B>] [<B>&#8211;a</B>] [<B>&#8211;u</B>] [<B>&#8211;cc</B>[<B>g</B>]]
+	[<B>&#8211;head</B>[<B>=</B><I>n</I>]|&#8211;hash]
+	[<B>&#8211;d</B>[<EM>c</EM>] [<B>&#8211;f</B>[<EM>x</EM>] <EM>format_file</EM>]
+	[<B>&#8211;w</B> <EM>width</EM>] 
+	[[<B>&#8211;t</B> <EM>table_structure</EM>] <EM>input_file...</EM>] 
+
+<P>
+<DT><B> Description </B><DD>
+The <B>anafile</B> program is meant mainly to check the concordance of a <EM>description
+file</EM> (generally named <TT>ReadMe</TT>) with the actual data files, 
+and to report the inconsistencies.
+
+<P>
+Without a description file, <B>anafile</B> 
+analyses the beginning or the complete <EM>file</EM>(s),
+assigns a <EM>file class</EM> to each file, and lists on request
+the column (byte-per-byte) statistics.
+The possible <EM>file class</EM> values are detailed in the section
+<EM>File Classes</EM> below.
+
+<P>
+<DT><B>Options</B><DD>
+Without any option, <B>anafile</B> examines the first 2880 bytes, 
+and assigns the <EM>file class</EM>. 
+
+<P>
+<P><FONT COLOR='#B03060'><B>&#8211;a</B></FONT> &#160;&#160;
+	lists the position (line and column numbers) of each character
+	which leads to a classification as <EM>ascii binary</EM> or <EM>binary</EM>
+	file.
+<P><FONT COLOR='#B03060'><B>&#8211;d</B></FONT> &#160;&#160;
+	considers the input file as <EM>tab-separated-values</EM>
+	(<B>&#8211;d</B> alone option), or
+	<EM>column-separated-values</EM> where the character <EM>c</EM>
+	represents the column separator. This option, combined with
+	(<B>&#8211;cc</B>, generates statistics by columns (width of each column,
+	and characters present there).
+<P><FONT COLOR='#B03060'><B>&#8211;cc</B></FONT> &#160;&#160;
+	generates a detailed list of the frequencies of every character in
+	each column: the characters of each column are listed in order
+	of their decreasing frequency.<BR>
+	Associated to the <B>&#8211;d</B> option, the contents of every field 
+	(defined as the contiguous bytes between the column separator)
+	are examined, and statistics on its contents are listed.
+	With the addition of <I>g</I> (i.e. with option <B>&#8211;ccg</B>),
+	the statistics include computations of min/max in each field,
+	a proposal of a description to in include in a <TT>ReadMe</TT> file
+	and possible alignements (using the <B>acut</B> program)
+	are suggested.<BR>
+	See also the <B>&#8211;head</B> option if some top lines have to be skipped
+	(or used as titles / units)
+<P><FONT COLOR='#B03060'><B>&#8211;hash</B></FONT> &#160;&#160; is a shortcut for <B>&#8211;headlines=#</B>
+<P><FONT COLOR='#B03060'><B>&#8211;headlines</B></FONT> &#160;&#160;
+	specifies that the input file may contain heading line(s) &#8211; i.e.
+	lines that explain the contents. These heading lines (the <EM>header</EM>)
+	may be formed by a <EM>number of lines</EM> or a <EM>leading character</EM>.
+	For instance, the existence of 2 heading lines is specified with
+	<FONT COLOR='#8B0000'><TT>-head=2</TT></FONT>; the existence of heading lines
+	starting by the <EM>hash</EM> sign is is specified with
+	 <FONT COLOR='#8B0000'><TT>-head='#'</TT></FONT>. The default is a singlle line
+	 (i.e. equivalent to <FONT COLOR='#8B0000'><TT>-head=1</TT></FONT>)
+<P><FONT COLOR='#B03060'><B>&#8211;f<EM>x</EM> <I>format_file</I></B></FONT> &#160;&#160;
+	uses the contents of <I>format_file</I> to check the compliance
+	of the file to the specified format. The <EM>x</EM> may be used for
+	further options concerning this format file like computation
+	of ranges, verifications against the <EM>CDS Standards</EM>, etc...
+	(see the section <EM>Format File</EM> below).
+<P><FONT COLOR='#B03060'><B>&#8211;l</B></FONT> &#160;&#160;
+	asks to examine the complete files to assign the <EM>file class</EM>,
+	and lists the number of lines as well as the number of bytes
+	of the longest line.
+<P><FONT COLOR='#B03060'><B>&#8211;q</B></FONT> &#160;&#160;
+	<EM>suiet</EM> mode: the messages are minimized.
+<P><FONT COLOR='#B03060'><B>&#8211;t <EM>table_structure</EM></B></FONT> &#160;&#160;
+	indicates that the next <EM>file</EM> argument designates a
+	data file which contains data structured like
+	<EM>table_structure</EM> (for instance an excerpt of a table).
+	<EM>table_structure</EM> is therefore a name which must exist
+	in one of the <EM>Byte-by-byte Description ...</EM> section in the
+	<TT>ReadMe</TT> file. <BR>
+	A value of <TT>-</TT> for <EM>table_structure</EM> asks to stop this
+	behaviour. <BR>
+	Note that this option can only work when a <B>&#8211;f</B> specification
+	precedes -bf&#8211;t.
+<P><FONT COLOR='#B03060'><B>&#8211;u</B></FONT> &#160;&#160;
+	lists the columns which are constant 
+	(i.e. have exactly the same contents)
+	over all lines. This option may be used to check that e.g. that the
+	decimal points are correctly aligned, or to find out the blank columns
+	which could be removed with <EM>trcol</EM>(1).
+<P><FONT COLOR='#B03060'><B>&#8211;v</B></FONT> &#160;&#160;
+	is a verbose option.
+<P><FONT COLOR='#B03060'><B>&#8211;w <I>width</I></B></FONT> &#160;&#160;
+	specifies the assumed column width for <EM>ascii bulk</EM> or <EM>ebcdic</EM>
+	files; such files have no <EM>linefeed</EM> embedded, and the
+	length of each line must be assumed.
+
+<P>
+<DT><B>Format File</B><DD>
+	A typical format file (specified via the <B>&#8211;f</B> option)
+	contains the following:
+<PRE>
+
+Byte-per-byte Description of file: hbc
+-------------------------------------------------------------------
+   Bytes Format  Units   Label    Explanations
+-------------------------------------------------------------------
+   2-  4  I3     ---     HBC      [1,423]+ HBC number.
+       5  A1     ---     NEBUL    [n] Nebulosity association flag.
+       6  A1     ---     REMARK   [*] Remark flag.
+   8- 18  A11    ---     NAME     [A-Z0-9@.+-]! Star name.
+  20- 56  A37    ---     OTHER    Other designation.
+  59- 60  I2     h       RAh      Hours of right ascension (1950.0).
+  62- 63  I2     min     RAm      Minutes of right ascension.
+  65- 69  F5.2   s       RAs      Seconds of right ascension.
+      71  A1     -       DE-      Sign of declination (1950.0).
+  72- 73  I2     deg     DEd      Degrees of declination.
+  75- 76  I2     arcmin  DEm      Minutes of declination.
+  78- 81  F4.1   arcsec  DEs      Seconds of declination.
+  83- 90  A8     ---     REF      References to the position.
+-------------------------------------------------------------------
+
+</PRE>
+	
+	<P>
+The <EM>format file</EM> is made of five columns: the <EM>byte position</EM>,
+	the <EM>format</EM>, the <EM>units</EM>, the <EM>label</EM>
+	and an <EM>explanation text</EM>. Such a file is
+	interpreted by <B>anafile</B> , is reedited in a standard form 
+	(on the screen if the <B>&#8211;v</B> option is present, or the
+	<EM>format file</EM> is rewritten with the <B>&#8211;fw</B> option),
+	and is used for data check. Note also that special <EM>label</EM>s
+	are understood by <B>anafile</B> (see <EM>Special Labels</EM> below).
+
+	<P>
+The <EM>explanation text</EM> may contain further restrictions
+	concerning the <EM>range</EM> for numeric fields or the 
+	<EM>character set</EM> allowed for alphabetical field;
+	refer to <EM>Validity Checks</EM> section below.
+
+	<P>
+Note that the <EM>byte position</EM> may be specified as 
+	<EM>relative</EM> from the end of the previous field
+	when followed by the <TT>X</TT> letter, as it is in Fortran.
+	The number preceding the <TT>X</TT> therefore represents the 
+	number of blanks between the two columns.
+	
+	<P>
+With the <B>&#8211;f.</B> (a dot following the f) option, the input
+	format file does not include the <EM>units</EM> column; 
+	the reedition fills this column with dashes <B>&#8212;</B> 
+
+	<P>
+With the <B>&#8211;f1</B> (a one following the f) option, the first column
+	of the input format file contains only the <EM>starting byte</EM>
+	of the column; the ending byte is derived from the <EM>format</EM> column.
+	The reedition (with option <B>&#8211;f1w</B>)
+	completes this column with the ending byte.
+
+	<P>
+With the <B>&#8211;f1X</B> (a one and X following the f) option, 
+	it is assumed that a blank always separates two adjacent
+	columns; the contents of the <EM>starting byte</EM>, if existing, 
+	is ignored.
+	The reedition (with option <B>&#8211;f1Xw</B>)
+	computes the <EM>starting</EM>&#8211;<EM>ending</EM> byte column.
+
+	<P>
+With the <B>&#8211;fr</B>  option, the actual <EM>ranges</EM>
+	(minimal / maximal values) of each column are computed.
+
+	<P>
+With the <B>&#8211;fs</B>  option, the 
+	<EM>format file</EM> is assumed to conform to the <EM><A HREF="http://vizier.u-strasbg.fr/doc/catstd.htx">Standards for Astronomical Catalogues</A></EM>;
+	further 
+	compliance checks (presence of titles, correctness of
+	units, etc...) of this <EM>format file</EM> are then performed.
+
+	<P>
+With the <B>&#8211;fw</B>  option, the 
+	<EM>format file</EM> is rewritten according to standards.
+
+	<P>
+The <EM>format options</EM> may be combined, e.g. <B>&#8211;f1.w</B>
+	asks to rewrite <EM>format file</EM> where no units and no 
+	ending columns were supplied.
+
+<P>
+<DT><B>Special Labels</B><DD>
+Some labels are recognized and further checks are performed.
+The complete list with implied defaults are listed in the
+<EM><A HREF="http://vizier.u-strasbg.fr/doc/catstd.htx">Standards for Astronomical Catalogues</A></EM>. A few frequent such labels are:
+<UL>
+<LI>Right ascension fields <TT>RAh</TT>, <TT>RAm</TT> and <TT>RAs</TT> 
+<LI>Declination sign <TT>DE-</TT> (only a sign or a blank is accepted)
+<LI>Declination values <TT>DEd</TT>, <TT>DEm</TT> and <TT>DEs</TT>
+<LI>Positions in decimal degrees <TT>RAdeg</TT> (range <I>[0,360[</I>)
+	 and <TT>DEdeg</TT> (range <I>[&#8211;90,+90]</I>)
+<LI>Galactic positions <TT>GLON</TT> (range <I>[0,360[</I>) 
+	 and <TT>GLAT</TT> (range <I>[&#8211;90,+90]</I>)
+<LI>Position angle <TT>PA</TT>
+</UL>
+
+<P>
+<DT><B>Validity Checks</B><DD>
+	The first word (i.e. set of characters followed by a blank)
+	of the explanation of a column
+	may specify <EM>validity checks</EM> to perform about:
+	<OL>
+	<LI>the available <EM>range</EM> of the value in the column
+	<LI>the possibility of <EM>blank</EM> or <EM>NULL</EM> values
+	<LI>the <EM>order</EM> of the value within the table
+		(increasing / decreasing value)
+	</OL>
+
+	<P>
+For a <EM>numerical</EM> field, a <EM>range</EM> 
+	can be specified in the
+	format file if the explanation text starts with 
+	a square bracket <B>[ ]</B> as in the <TT>HBC</TT>
+	column in the above example. The opening
+	bracket is <B>[</B> if the lower value is included, and
+	<B>]</B> if the lower value is excluded &#8212; <EM>i.e.</EM> 
+	the standard mathematical conventions apply. Both
+	lower and upper values are not required; for instance,
+	the specification of any value lower than 100 (100 excluded)
+	is specified by  <B>[,100[</B>. Writing <TT>[]</TT> is acceptable
+	when no range checking applies &#8212; <EM>e.g.</EM>
+	to override the default range implied by the <EM>label</EM>
+	(see <EM>Special Labels</EM> section above).
+	
+	<P>
+For an <EM>alphabetical</EM> (<EM>i.e.</EM> A-format) field,
+	the set of the allowed characters may be specified in the format
+	file if the explanation text
+	starts with a square bracket <B>[</B>: permitted characters
+	are surrounded by square brackets <B>[...]</B>, and the
+	dash indicates a range (in the ascii sequence). The closing
+	bracket is accepted as a character permitted in the set if
+	it is specified first (i.e. <TT>[]]</TT> means that only the
+	closing bracket is acceptable); the dash is accepted when it is first or
+	last character. On the above example, only <TT>n</TT> (or blank)
+	is accepted in the <TT>NEBUL</TT> column, and uppercase letters,
+	digits, and the symbols <TT>@ . + -</TT> in the <TT>NAME</TT> column.
+
+	<P>
+An exclamation mark <B>!</B> <EM>following immediately</EM> the
+	range or character-set specification indicates that the field
+	<EM>cannot be blank</EM>, i.e. cannot be filled with only blanks.
+	In the above example, the Name field can  never be blank.
+
+	<P>
+A question mark <B>?</B> <EM>following immediately</EM> the
+	range or character-set specification indicates that the field
+	<EM>can be blank</EM>, i.e. can be filled with only blanks.
+	The default concerning blank fields is:
+	<UL>
+	<LI><EM>numeric</EM> field: the column cannot be filled with
+		blanks, unless the <B>?</B> symbol exists;
+	<LI><EM>alphabetic</EM> (A-format) field: the column 
+		can be filled with blanks; the <B>!</B> means
+		that a completely blank field can't exist.
+	</UL>
+	The question mark may be followed immediated by a numeric
+	value to designate non-blank <EM>NULL</EM> values, e.g.
+	<B>?=99.99</B> telling that values <I>99.99</I> indicate unknown
+	values.
+	
+	<P>
+The <EM>order</EM> within a column can be specified with the signs:
+	<UL>
+	<LI>[<B>+</B>] indicates <EM>strictly increasing</EM> values in the table;
+	<LI>[<B>&#8211;</B>] indicates <EM>strictly decreasing</EM> values in the table;
+	<LI>[<B>=</B>], associated to <B>+</B> or <B>&#8211;</B>,  indicates 
+		that the variation is not strict, i.e.
+		the row number <I>n+1</I> may have a value larger than or
+		equal to that of row <I>n</I> if <B>+=</B> is specified.
+	</UL>
+
+<P>
+<DT><B>File Classes</B><DD>
+Outside the context of a description file, an input file is classified
+into one of the following categories according to its contents:
+<UL>
+<LI><EM>ascii file</EM><BR>
+	standard ascii file, where no other control characters than <EM>tabs</EM>, 
+	<EM>carriage-return</EM> and <EM>line-feed</EM> can be found.
+<LI><EM>ascii mailable</EM><BR>
+	may include other control characters like
+	<EM>bell</EM> or <EM>escape</EM> which can be sent over
+	the network without problem.
+<LI><EM>ascii binary</EM><BR>
+	includes control characters which cannot be
+	sent over the network, like <EM>Control-Q</EM>.
+	(see also the <B>&#8211;a</B> option)
+<LI><EM>ascii bulk</EM><BR>
+	does not include any <EM>line-feed</EM>, 
+	which means that the file cannot be seen as a set of lines.
+	(see <B>&#8211;w</B> option)
+<LI><EM>ebcdic</EM><BR>
+	EBCDIC (IBM-specific) file
+<LI><EM>fits</EM><BR>
+	FITS file (bulk file with all headers)
+<LI><EM>hdf</EM><BR>
+	FITS header (starting with <TT>SIMPLE </TT> or <TT>XTENSION</TT>)
+	without the data part, and stored as a standard ascii file.
+<LI><EM>directory</EM><BR>
+	(not an actual file)
+<LI><EM>binary</EM><BR>
+	file which cannot be classified in one of the above categories.
+</UL>
+
+<P>
+<DT><B>Returned Status</B><DD>
+The <B>anafile</B> command returns 0 in case of success.
+A non-zero status may indicate bad options or unreadable files;
+it is also returned when the <EM>format_file</EM> indicated by a 
+<B>&#8211;fs</B> option does not conform to the <EM><A HREF="http://vizier.u-strasbg.fr/doc/catstd.htx">Standards for Astronomical Catalogues</A></EM>.
+
+<P>
+<DT><B>See also</B><DD>  awk(1)    gawk(1)   trcol(1) ``<EM><A HREF="http://vizier.u-strasbg.fr/doc/catstd.htx">Standards for Astronomical Catalogues</A></EM>''
+</DL>
+
+</div>/srv/httpd/Pages/doc/anafile.htx
+</body>
+</HTML>
