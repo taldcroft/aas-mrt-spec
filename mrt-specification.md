@@ -213,15 +213,15 @@ The filler label `---` is the one exception to the first-character rule. It mark
 | `dDE` | difference in declination | float | angle | – |
 | `oRA` | offset from a reference position in right ascension | float | angle | – |
 | `oDE` | offset from a reference position in declination | float | angle | – |
-| `ELON` | ecliptic longitude | float | angle | `[0,360[` |
-| `ELAT` | ecliptic latitude | float | angle | `[-90,+90]` |
-| `GLON` | galactic longitude | float | angle | `[0,360[` |
-| `GLAT` | galactic latitude | float | angle | `[-90,+90]` |
+| `ELON` | ecliptic longitude | float |  | `[0,360[` |
+| `ELAT` | ecliptic latitude | float |  | `[-90,+90]` |
+| `GLON` | galactic longitude | float |  | `[0,360[` |
+| `GLAT` | galactic latitude | float |  | `[-90,+90]` |
 | `Epoch` | epoch (`Ep-1900` for a year given as an offset from 1900) | float | time | – |
 | `plx` | parallax | float | angle | – |
-| `pmRA` | proper motion in right ascension | float | angle / time | – |
-| `pmDE` | proper motion in declination | float | angle / time | – |
-| `pmX` | proper motion along direction `X` | float | angle / time | – |
+| `pmRA` | proper motion in right ascension | float | angular speed | – |
+| `pmDE` | proper motion in declination | float | angular speed | – |
+| `pmX` | proper motion along direction `X` | float | angular speed | – |
 | `Seq` | sequential number, e.g. to number objects | int |  | – |
 | `Name` | main name of an object or feature | string |  | – |
 | `Diam` | diameter | float | angle or length | `>= 0` |
@@ -230,21 +230,21 @@ The filler label `---` is the one exception to the first-character rule. It mark
 | `Axis` | half diameter | float | angle or length | `>= 0` |
 | `MajAxis` | major half diameter | float | angle or length | `>= 0` |
 | `MinAxis` | minor half diameter | float | angle or length | `>= 0` |
-| `PA` | position angle, normally north through east | float | angle | `[0,360[` |
+| `PA` | position angle, normally north through east | float |  | `[0,360[` |
 | `Rad` | radius | float | angle or length | `>= 0` |
 | `HRV` | heliocentric radial velocity | float | velocity | – |
 | `RVel` | radial velocity | float | velocity | – |
 | `Sep` | separation, angular or linear | float | angle or length | `>= 0` |
 | `SpType` | spectral type | string |  | – |
 | `MType` | morphological type | string |  | – |
-| `Vmag` | apparent magnitude in the V filter (lower-case `m`) | float | magnitude | – |
-| `VMag` | absolute magnitude in the V filter (upper-case `M`) | float | magnitude | – |
-| `Kmag` | apparent magnitude in the K filter; likewise for other filters | float | magnitude | – |
+| `Vmag` | apparent magnitude in the V filter (lower-case `m`) | float |  | – |
+| `VMag` | absolute magnitude in the V filter (upper-case `M`) | float |  | – |
+| `Kmag` | apparent magnitude in the K filter; likewise for other filters | float |  | – |
 | `Sp+Index` | spectral index α, for S(ν) ∝ ν^α | float |  | – |
 | `Sp-Index` | spectral index α, for S(ν) ∝ ν^-α | float |  | – |
 | `Text` | free-format text, e.g. author or title lists | string |  | – |
 
-The Data type and Unit type columns are not on the AAS page; they are this document's reading of each label. Data type is the basic type of the values: `int`, `float` or `string` (Formats `I`, `F`/`E` and `A`, §4.2). Unit type is the kind of physical quantity the Units field (§4.3) is expected to express. It is blank in two cases: the quantity has no unit (`Seq`, `Name`, `Sp+Index`), or the label itself fixes the unit (`RAh`, `RAdeg`, `DEm`, …). What the Units field should hold in the second case, the unit named by the label or `---`, is an open question; published tables and the astropy writer give the unit (`h`, `min`, `s`, `deg`, `arcmin`, `arcsec`; §7.3, §9). See [issue \#4](https://github.com/taldcroft/aas-mrt-spec/issues/4).
+The Data type and Unit type columns are not on the AAS page; they are this document's reading of each label. Data type is the basic type of the values: `int`, `float` or `string` (Formats `I`, `F`/`E` and `A`, §4.2). Unit type is the kind of physical quantity the Units field (§4.3) is expected to express, named as astropy names it (`Unit.physical_type`): `angle`, `length`, `time`, `velocity`, `angular speed`. Unit type is blank in three cases: the quantity has no unit (`Seq`, `Name`, `Sp+Index`); the label itself fixes the unit (`RAh`, `RAdeg`, `DEm`, …); or the label's implied limits fix it, as `[0,360[` and `[-90,+90]` do degrees for `ELON`, `ELAT`, `GLON`, `GLAT` and `PA`. Magnitude labels (`Vmag`, …) are also blank: astropy gives `mag` no physical type. What the Units field should hold in the second and third cases, the unit named by the label or `---`, is an open question; published tables and the astropy writer give the unit (`h`, `min`, `s`, `deg`, `arcmin`, `arcsec`; §7.3, §9). See [issue \#4](https://github.com/taldcroft/aas-mrt-spec/issues/4).
 
 In a limit, a bracket facing outward excludes the bound: `[0,24[` is 0 ≤ x \< 24. The AAS page prints the `GLAT` limit without its closing bracket; `[-90,+90]` is meant.
 
