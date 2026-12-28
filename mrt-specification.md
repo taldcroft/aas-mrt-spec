@@ -18,7 +18,7 @@ MRT descends from the CDS catalogue standard; the two are compared in §11. Noth
 
 ### 1.1 Sources
 
-- AAS: [https\://journals.aas.org/mrt-standards/](https://journals.aas.org/mrt-standards/), `/mrt-explanation/`, `/mrt-labels/`, `/mrt-units/`.  
+- AAS: [https\://journals.aas.org/mrt-overview/](https://journals.aas.org/mrt-overview/), `/mrt-standards/`, `/mrt-explanation/`, `/mrt-labels/`, `/mrt-units/`.  
 - CDS: *Standards for Astronomical Catalogues v2.0*, §3.1–3.6, consulted for rules that the AAS pages inherit but do not restate. The original URL (`vizier.u-strasbg.fr/doc/catstd.htx`) is dead; a live mirror is [https\://vizier.cfa.harvard.edu/vizier/doc/catstd.htx](https://vizier.cfa.harvard.edu/vizier/doc/catstd.htx).  
 - astropy `astropy/io/ascii/mrt.py`, `cds.py`, `tests/test_cds.py`, `docs/io/ascii/write.rst`.  
 - Clarifications by the AAS data editor (@augustfly) in astropy \#20646 and \#20827.
