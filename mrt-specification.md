@@ -229,27 +229,28 @@ In a limit, a bracket facing outward excludes the bound: `[0,24[` is 0 ≤ x \< 
 
 A label's implied limits can be overridden for numeric columns by an explicit limits block in the explanation; `[]` removes them (§4.5.2).
 
-4.4.4. **Prefixes** relate a column to another column `label`:
+4.4.4. **Prefixes** relate a column to another column `label`. The table is the one on the AAS page (`/mrt-labels/`, "Prefixes and suffixes for reference labels"), in the same order and wording:
 
-| Prefix | Meaning | Implied limits |
+| Symbol | Explanation | Default Limits |
 | :---- | :---- | :---- |
-| `e_label` | mean error (σ, or lower uncertainty) on `label` | `>= 0` |
-| `E_label` | upper uncertainty on `label` | `>= 0` |
-| `f_label` | flag on `label` | – |
-| `l_label` | limit flag on `label` | `[<>]` |
-| `n_label` | note / remark on `label` | – |
-| `q_label` | quality of `label` | – |
-| `r_label` | reference (source) for `label` | – |
-| `u_label` | uncertainty flag on `label` | `[ :]` |
-| `o_label` | number of observations of `label` | `>= 0` |
-| `w_label` | weight of `label` | `>= 0` |
-| `x_label` | unit in which `label` is expressed | – |
-| `a_label` | aperture used for `label` | `>= 0` |
-| `b_label` | lower bound on `label` | – |
-| `B_label` | upper bound on `label` | – |
-| `d_label` | degrees of freedom, or number of digits, of `label` | `> 0` |
-| `m_label` | multiplicity index on `label`, to resolve ambiguities | – |
-| `D_`, `L_`, `s_` | difference, likelihood, dispersion (CDS standard only; not on the AAS page) | – |
+| `a_label` | aperture used for parameter `label` | `>=0` |
+| `B_label` | upper bound parameter `label` | – |
+| `b_label` | lower bound on parameter `label` | – |
+| `d_label` | for a number of degrees of freedom or for number of digits on parameter `label` | `>0` |
+| `E_label` | mean error (upper uncertainty) on parameter `label` | `>=0` |
+| `e_label` | mean error ({sigma}, or lower uncertainty) on parameter `label` | `>=0` |
+| `f_label` | flag on parameter `label` | – |
+| `l_label` | limit flag on parameter `label` | `[<>]` |
+| `m_label` | multiplicity index on parameter `label` to resolve ambiguities | – |
+| `n_label` | note (remark) on parameter `label` | – |
+| `o_label` | number of observations on parameter `label` | `>=0` |
+| `q_label` | quality on parameter `label` | – |
+| `r_label` | reference (source) for parameter `label` | – |
+| `u_label` | uncertainty flag on parameter `label` | `[ :]` |
+| `w_label` | weight of parameter `label` | `>=0` |
+| `x_label` | unit in which parameter `label` is expressed | – |
+
+The CDS standard defines three more prefixes, `D_`, `L_` and `s_`, that the AAS page does not list. Whether they are allowed in MRT is an open question: [issue \#3](https://github.com/taldcroft/aas-mrt-spec/issues/3).
 
 **Suffixes** designate components of a date, time or angle, e.g. `Obs.Y`, `Obs.M`, `Obs.D`, `Obs.h`, `Obs.m`:
 
