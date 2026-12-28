@@ -197,32 +197,51 @@ The filler label `---` is the one exception to the first-character rule. It mark
 
 | Label | Meaning | Implied limits |
 | :---- | :---- | :---- |
-| `RAh`, `RAm`, `RAs` | right ascension: hours, minutes, seconds | `[0,24[`, `[0,60[`, `[0,60[` |
-| `RAdeg`, `RArad` | right ascension in decimal degrees, in radians | `[0,360[`, `[0,2{pi}[` |
+| `RAh` | right ascension: hours | `[0,24[` |
+| `RAm` | right ascension: minutes | `[0,60[` |
+| `RAs` | right ascension: seconds | `[0,60[` |
+| `RAdeg` | right ascension in decimal degrees | `[0,360[` |
+| `RArad` | right ascension in radians | `[0,2{pi}[` |
 | `DE-` | sign of declination | `[+-]` |
-| `DEd`, `DEm`, `DEs` | declination: degrees, arcminutes, arcseconds (unsigned) | `[0,90]`, `[0,60[`, `[0,60[` |
-| `DEdeg`, `DErad` | declination in decimal degrees, in radians | `[-90,+90]`, `[-{pi}/2,+{pi}/2]` |
+| `DEd` | declination: degrees (unsigned) | `[0,90]` |
+| `DEm` | declination: arcminutes | `[0,60[` |
+| `DEs` | declination: arcseconds | `[0,60[` |
+| `DEdeg` | declination in decimal degrees | `[-90,+90]` |
+| `DErad` | declination in radians | `[-{pi}/2,+{pi}/2]` |
 | `PosErr` | mean error of position | `>= 0` |
-| `dRA`, `dDE` | difference in right ascension, declination | – |
-| `oRA`, `oDE` | offset from a reference position in right ascension, declination | – |
-| `ELON`, `ELAT` | ecliptic longitude, latitude | `[0,360[`, `[-90,+90]` |
-| `GLON`, `GLAT` | galactic longitude, latitude | `[0,360[`, `[-90,+90]` |
+| `dRA` | difference in right ascension | – |
+| `dDE` | difference in declination | – |
+| `oRA` | offset from a reference position in right ascension | – |
+| `oDE` | offset from a reference position in declination | – |
+| `ELON` | ecliptic longitude | `[0,360[` |
+| `ELAT` | ecliptic latitude | `[-90,+90]` |
+| `GLON` | galactic longitude | `[0,360[` |
+| `GLAT` | galactic latitude | `[-90,+90]` |
 | `Epoch` | epoch (`Ep-1900` for a year given as an offset from 1900) | – |
 | `plx` | parallax | – |
-| `pmRA`, `pmDE` | proper motion in right ascension, declination | – |
+| `pmRA` | proper motion in right ascension | – |
+| `pmDE` | proper motion in declination | – |
 | `pmX` | proper motion along direction `X` | – |
 | `Seq` | sequential number, e.g. to number objects | – |
 | `Name` | main name of an object or feature | – |
-| `Diam` (also `MajDiam`, `MinDiam`) | diameter (major, minor) | `>= 0` |
-| `Axis` (also `MajAxis`, `MinAxis`) | half diameter (major, minor) | `>= 0` |
+| `Diam` | diameter | `>= 0` |
+| `MajDiam` | major diameter | `>= 0` |
+| `MinDiam` | minor diameter | `>= 0` |
+| `Axis` | half diameter | `>= 0` |
+| `MajAxis` | major half diameter | `>= 0` |
+| `MinAxis` | minor half diameter | `>= 0` |
 | `PA` | position angle, normally north through east | `[0,360[` |
 | `Rad` | radius | `>= 0` |
-| `HRV`, `RVel` | heliocentric radial velocity, radial velocity | – |
+| `HRV` | heliocentric radial velocity | – |
+| `RVel` | radial velocity | – |
 | `Sep` | separation, angular or linear | `>= 0` |
-| `SpType`, `MType` | spectral type, morphological type | – |
-| `Vmag`, `VMag` | apparent, absolute magnitude in the V filter (lower-case `m` apparent, upper-case `M` absolute) | – |
-| `Kmag`, … | apparent magnitude in the K filter; likewise for other filters | – |
-| `Sp+Index`, `Sp-Index` | spectral index α, for S(ν) ∝ ν^α and S(ν) ∝ ν^-α respectively | – |
+| `SpType` | spectral type | – |
+| `MType` | morphological type | – |
+| `Vmag` | apparent magnitude in the V filter (lower-case `m`) | – |
+| `VMag` | absolute magnitude in the V filter (upper-case `M`) | – |
+| `Kmag` | apparent magnitude in the K filter; likewise for other filters | – |
+| `Sp+Index` | spectral index α, for S(ν) ∝ ν^α | – |
+| `Sp-Index` | spectral index α, for S(ν) ∝ ν^-α | – |
 | `Text` | free-format text, e.g. author or title lists | – |
 
 In a limit, a bracket facing outward excludes the bound: `[0,24[` is 0 ≤ x \< 24. The AAS page prints the `GLAT` limit without its closing bracket; `[-90,+90]` is meant.
