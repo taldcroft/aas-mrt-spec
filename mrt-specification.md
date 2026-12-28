@@ -1,6 +1,6 @@
 # AAS Machine-Readable Table (MRT) Format Specification
 
-**Status:** Draft 2, 2026-11-24. Derived from the published AAS standard, refined and made concrete by the behavior of the astropy reader and writer and by the decisions recorded in astropy PRs \#20646, \#20723, \#20740 and \#20827 and issues \#18389, \#18390 and \#17840.
+**Status:** Draft 3, 2026-12-28. Derived from the published AAS standard, refined and made concrete by the behavior of the astropy reader and writer and by the decisions recorded in astropy PRs \#20646, \#20723, \#20740, \#20827 and \#21176 and issues \#18389, \#18390 and \#17840.
 
 **Precedence.** Where the published standard is silent or ambiguous, this document follows the astropy implementation (`astropy/io/ascii/mrt.py` and `cds.py`) as the arbiter. The exceptions are the defects listed in §13, which are known and scheduled to be fixed; for those, this document specifies the intended behavior, not the current one. Statements about astropy are marked **\[astropy\]**; unmarked statements are the format itself.
 
@@ -136,7 +136,7 @@ Each row describes one column of the data section and has five fields, separated
 
 4.1.3. Columns MUST NOT overlap. They need not be contiguous; by convention one blank separates adjacent columns, so successive ranges look like `1- 8`, `10-14`, `16-23`.
 
-4.1.4. **\[astropy\]** The writer computes the width of every column, lays columns out left to right starting at byte 1 with exactly one blank between them, and right-aligns the start and end numbers to the width of the largest byte number in the table (so a table whose last byte is 93 writes  `1-11`, `13-23`, …, and one whose last byte is 123 writes   `1- 11`). A single-byte column is written as the number alone, right-aligned the same way, followed by the same trailing blank.
+4.1.4. **\[astropy\]** The writer computes the width of every column, lays columns out left to right starting at byte 1 with exactly one blank between them, except that no blank follows a column labelled `DE-` (§7.3), and right-aligns the start and end numbers to the width of the largest byte number in the table (so a table whose last byte is 93 writes  `1-11`, `13-23`, …, and one whose last byte is 123 writes   `1- 11`). A single-byte column is written as the number alone, right-aligned the same way, followed by the same trailing blank.
 
 ### 4.2 Format
 
@@ -226,7 +226,7 @@ A label's implied limits can be overridden for numeric columns by an explicit li
 
 **Suffixes** `.Y .M .D .h .m .s .d` designate components of a date, time or angle (`Obs.Y`, `Obs.M`, `Obs.D`, `Obs.h`, `Obs.m`).
 
-4.4.5. **\[astropy\]** The writer uses the column name verbatim as the label, with two exceptions: a column with no name is labelled `Unknown`, and `SkyCoord` columns are decomposed into standard-labelled components (§7.3). Nothing is validated; choosing conforming labels (and `e_` style relative names) is the user's responsibility, via `Table.rename_column` before writing. The writer also inserts a `DE-` row before any column named `DEd` (§7.3).
+4.4.5. **\[astropy\]** The writer uses the column name verbatim as the label, with two exceptions: a column with no name is labelled `Unknown`, and `SkyCoord` columns are decomposed into standard-labelled components (§7.3). Nothing is validated; choosing conforming labels (and `e_` style relative names) is the user's responsibility, via `Table.rename_column` before writing.
 
 ### 4.5 Explanations
 
@@ -375,7 +375,7 @@ The example also shows the `[]` placeholder on `B(0)`, so that its `?` can be gi
 
 6.6. Declination is written with its sign in a separate one-byte `DE-` column (`+`/`-`) immediately before the unsigned `DEd` column. The other sexagesimal components are unsigned.
 
-6.7. Lines need not be padded to a common length, but the last column's field extends to its declared end byte. **\[astropy\]** The writer pads every field to its column width and joins fields with a single blank, so all data lines have the same length (the last end byte); there is no trailing blank after the last column. Tabs are never written.
+6.7. Lines need not be padded to a common length, but the last column's field extends to its declared end byte. **\[astropy\]** The writer pads every field to its column width and joins fields with a single blank, except that no blank follows a `DE-` field (§7.3), so all data lines have the same length (the last end byte); there is no trailing blank after the last column. Tabs are never written.
 
 ---
 
@@ -414,7 +414,7 @@ The writer works on a copy; the input table is not modified.
 
 A `SkyCoord` column (or a `Column` whose elements are all `SkyCoord`) is replaced by component columns appended at the end of the table, provided the table does not already have columns with those labels:
 
-- Frames with `ra`/`dec`: six columns `RAh` (`I2`, `h`), `RAm` (`I2`, `min`), `RAs` (`F13.10`, `s`), `DEd` (`I2`, `deg`, written with format `+03d` so the sign is its first byte), `DEm` (`I2`, `arcmin`), `DEs` (`F12.9`, `arcsec`), with descriptions `Right Ascension (hour)` … `Declination (arcsec)`. A `DE-` row (`A1`, `---`, `Sign of Declination`) is inserted before `DEd` in the Byte-by-byte block and the first byte of the `DEd` field is declared as `DE-`.  
+- Frames with `ra`/`dec`: seven columns `RAh` (`I2`, `h`), `RAm` (`I2`, `min`), `RAs` (`F13.10`, `s`), `DE-` (`A1`, `---`), `DEd` (`I2`, `deg`), `DEm` (`I2`, `arcmin`), `DEs` (`F12.9`, `arcsec`), with descriptions `Right Ascension (hour)` … `Sign of Declination`, `Declination (degree)` … `Declination (arcsec)`. `DE-` is `-` for a declination below zero and `+` otherwise (so a declination of `-0.0` is written `+`); it is taken from the declination itself, not from the integer degrees, which are zero for -1° \< Dec \< 0°. `DEd`, `DEm` and `DEs` are unsigned, and `DEd` is zero-padded to two digits. `DE-` is written directly before `DEd` with no blank between them, e.g. `-00 17 56.7`. A table that already has a column with any of these seven labels, `DE-` included, does not get them.  
 - Galactic: `GLON`, `GLAT` (`F16.12`, `deg`, `Galactic Longitude` / `Galactic Latitude`).  
 - Ecliptic frames: `ELON`, `ELAT`, with the frame name in parentheses in the description when it is not plain `ecliptic`.  
 - Heliographic / helioprojective: `HLON`/`HLAT`, `HPLN`/`HPLT` likewise.  
@@ -422,7 +422,7 @@ A `SkyCoord` column (or a `Column` whose elements are all `SkyCoord`) is replace
 
 The default precisions (`F13.10` seconds, `F12.9` arcseconds, `F16.12` degrees) match 1e-15 relative precision of the original coordinate and are far beyond what should be published; set `formats={'RAs': '07.4f', 'DEs': '06.3f'}` or similar.
 
-The `DE-` insertion is keyed on the label `DEd` alone: any column named `DEd` is assumed to carry its sign in its first byte. A user-supplied `DEd` column without a `+03d` format gets an inconsistent Byte-by-byte row (§13.10).
+The rule that no blank follows `DE-` is keyed on that label alone, whatever the column holds and whatever follows it, because the label has a fixed meaning (§4.4.3). So a table read from an MRT file, which has separate `DE-` and `DEd` columns, is written back in the same `-00` layout. A user-supplied `DEd` column with no `DE-` column is written as an ordinary integer column; nothing checks that it is unsigned or within \[0,90\].
 
 ### 7.4 Byte-by-byte layout
 
@@ -588,12 +588,13 @@ These are the clarifications that the published standard does not state and that
 | D10 | AAS uses `?` and `?=value`; `!` exists in the standard but is not used in practice. | \#20646 (augustfly) |
 | D11 | Validation should catch the simple and obvious cases, not aim for completeness. | \#20827 (hamogu) |
 | D12 | The reader strips trailing whitespace from descriptions; continuation lines are joined with single blanks. | \#20740 |
+| D13 | The sign of declination is written as its own `DE-` column, taken from the declination itself, with unsigned `DEd`. The writer recognises that column by its label alone. | \#21176 (taldcroft) |
 
 ---
 
 ## 13\. Known defects and open questions
 
-Items 13.1–13.5 are defects in the \#20827 branch identified in review; this document specifies the intended behavior above and the defect here. Items 13.6–13.12 are open.
+Items 13.1–13.5 are defects in the \#20827 branch identified in review; this document specifies the intended behavior above and the defect here. Items 13.6–13.12 are open, except 13.10, which is resolved.
 
 13.1. **Limits regex too narrow.** The writer's limits pattern `[\[\]][\w/]*[\[\]]` rejects `-`, `.`, `,` and exponents, so `[-90/90] Declination` and `[0.5/10] x` raise `ValueError` instead of being written. Intended: a numeric limits block is two numbers (each optional) separated by `/` or `,`, in brackets facing either way.
 
@@ -613,7 +614,7 @@ Items 13.1–13.5 are defects in the \#20827 branch identified in review; this d
 
 13.9. **`E` format precision.** When a float column mixes exponential and fixed representations, the precision of the `E` format is taken from the exponential values only, so `[1e-10, 2500.0]` is written as `E5.1`: `1e-10`, `2e+03`. Data loss.
 
-13.10. **`DEd` without `SkyCoord`.** A user column named `DEd` triggers the `DE-` row insertion whether or not its first byte is a sign, producing a Byte-by-byte row that does not match the data unless the column is formatted `+03d`.
+13.10. **`DEd` without `SkyCoord`.** Resolved by \#21176. A user column named `DEd` used to trigger the insertion of a `DE-` row whether or not its first byte was a sign, producing a Byte-by-byte row that did not match the data. `DE-` is now a real column (§7.3) and a lone `DEd` column is written as an ordinary integer column.
 
 13.11. **Default description.** `Description of <label>` looks finished and is never replaced by authors (\#18390). Proposals: an empty default plus a warning (which \#20827 starts), or a visibly wrong placeholder.
 
