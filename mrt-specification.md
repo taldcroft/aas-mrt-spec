@@ -189,21 +189,43 @@ Values in an `E` column are written in Python's exponent style (`2.9e-09`, `4e+0
 - parentheses and brackets `( ) [ ] { }` must be balanced;  
 - a label may not consist of digits only; a one-character label must be a letter.
 
+The filler label `---` is the one exception to the first-character rule. It marks bytes that hold no data, such as a `:` between hours and minutes. The AAS page prints it as `– –`, a typographic rendering of the dashes. The page does not say whether a table may use it more than once (§4.4.2); CDS allows that (§11.3). Open questions: [issue \#2](https://github.com/taldcroft/aas-mrt-spec/issues/2).
+
 4.4.2. Two columns MUST NOT have the same label.
 
-4.4.3. Standard labels carry implied meaning and implied limit checks that the AAS checking software enforces. The ones that matter most:
+4.4.3. Standard labels carry implied meaning and, for some, implied limit checks that the AAS checking software enforces. The complete list of pre-defined labels (AAS `/mrt-labels/`, "Predefined labels and their limit checks") is:
 
 | Label | Meaning | Implied limits |
 | :---- | :---- | :---- |
-| `RAh`, `RAm`, `RAs` | RA in hours, minutes, seconds | `[0,24[`, `[0,60[`, `[0,60[` |
-| `RAdeg`, `DEdeg` | RA, Dec in decimal degrees | `[0,360[`, `[-90,+90]` |
+| `RAh`, `RAm`, `RAs` | right ascension: hours, minutes, seconds | `[0,24[`, `[0,60[`, `[0,60[` |
+| `RAdeg`, `RArad` | right ascension in decimal degrees, in radians | `[0,360[`, `[0,2{pi}[` |
 | `DE-` | sign of declination | `[+-]` |
-| `DEd`, `DEm`, `DEs` | Dec in degrees, arcmin, arcsec (unsigned) | `[0,90]`, `[0,60[`, `[0,60[` |
-| `GLON`, `GLAT` | galactic longitude, latitude | `[0,360[`, `[-90,+90]` |
+| `DEd`, `DEm`, `DEs` | declination: degrees, arcminutes, arcseconds (unsigned) | `[0,90]`, `[0,60[`, `[0,60[` |
+| `DEdeg`, `DErad` | declination in decimal degrees, in radians | `[-90,+90]`, `[-{pi}/2,+{pi}/2]` |
+| `PosErr` | mean error of position | `>= 0` |
+| `dRA`, `dDE` | difference in right ascension, declination | – |
+| `oRA`, `oDE` | offset from a reference position in right ascension, declination | – |
 | `ELON`, `ELAT` | ecliptic longitude, latitude | `[0,360[`, `[-90,+90]` |
-| `PA` | position angle | `[0,360[` |
-| `Rad`, `Diam`, `Sep`, `PosErr` | radius, diameter, separation, position error | `>= 0` |
-| `Seq`, `Name`, `Epoch`, `plx`, `pmRA`, `pmDE`, `SpType`, `Vmag`, … | as named | – |
+| `GLON`, `GLAT` | galactic longitude, latitude | `[0,360[`, `[-90,+90]` |
+| `Epoch` | epoch (`Ep-1900` for a year given as an offset from 1900) | – |
+| `plx` | parallax | – |
+| `pmRA`, `pmDE` | proper motion in right ascension, declination | – |
+| `pmX` | proper motion along direction `X` | – |
+| `Seq` | sequential number, e.g. to number objects | – |
+| `Name` | main name of an object or feature | – |
+| `Diam` (also `MajDiam`, `MinDiam`) | diameter (major, minor) | `>= 0` |
+| `Axis` (also `MajAxis`, `MinAxis`) | half diameter (major, minor) | `>= 0` |
+| `PA` | position angle, normally north through east | `[0,360[` |
+| `Rad` | radius | `>= 0` |
+| `HRV`, `RVel` | heliocentric radial velocity, radial velocity | – |
+| `Sep` | separation, angular or linear | `>= 0` |
+| `SpType`, `MType` | spectral type, morphological type | – |
+| `Vmag`, `VMag` | apparent, absolute magnitude in the V filter (lower-case `m` apparent, upper-case `M` absolute) | – |
+| `Kmag`, … | apparent magnitude in the K filter; likewise for other filters | – |
+| `Sp+Index`, `Sp-Index` | spectral index α, for S(ν) ∝ ν^α and S(ν) ∝ ν^-α respectively | – |
+| `Text` | free-format text, e.g. author or title lists | – |
+
+In a limit, a bracket facing outward excludes the bound: `[0,24[` is 0 ≤ x \< 24. The AAS page prints the `GLAT` limit without its closing bracket; `[-90,+90]` is meant.
 
 A label's implied limits can be overridden for numeric columns by an explicit limits block in the explanation; `[]` removes them (§4.5.2).
 
@@ -222,9 +244,24 @@ A label's implied limits can be overridden for numeric columns by an explicit li
 | `o_label` | number of observations of `label` | `>= 0` |
 | `w_label` | weight of `label` | `>= 0` |
 | `x_label` | unit in which `label` is expressed | – |
-| `a_`, `b_`, `B_`, `d_`, `m_`, `D_`, `L_`, `s_` | aperture, lower bound, upper bound, degrees of freedom, multiplicity, difference, likelihood, dispersion | see AAS page |
+| `a_label` | aperture used for `label` | `>= 0` |
+| `b_label` | lower bound on `label` | – |
+| `B_label` | upper bound on `label` | – |
+| `d_label` | degrees of freedom, or number of digits, of `label` | `> 0` |
+| `m_label` | multiplicity index on `label`, to resolve ambiguities | – |
+| `D_`, `L_`, `s_` | difference, likelihood, dispersion (CDS standard only; not on the AAS page) | – |
 
-**Suffixes** `.Y .M .D .h .m .s .d` designate components of a date, time or angle (`Obs.Y`, `Obs.M`, `Obs.D`, `Obs.h`, `Obs.m`).
+**Suffixes** designate components of a date, time or angle, e.g. `Obs.Y`, `Obs.M`, `Obs.D`, `Obs.h`, `Obs.m`:
+
+| Suffix | Meaning | Implied limits |
+| :---- | :---- | :---- |
+| `.Y` | year (all four digits) | – |
+| `.M` | month, as name or number | `[1,12]` |
+| `.D` | day of month (2 digits) or day of year (3 digits) | `[1,31]` or `[1,366]` |
+| `.h` | hours | `[0,24[` |
+| `.m` | minutes | `[0,60[` |
+| `.s` | seconds | `[0,60[` |
+| `.d` | degrees | `[0,360[` |
 
 4.4.5. **\[astropy\]** The writer uses the column name verbatim as the label, with two exceptions: a column with no name is labelled `Unknown`, and `SkyCoord` columns are decomposed into standard-labelled components (§7.3). Nothing is validated; choosing conforming labels (and `e_` style relative names) is the user's responsibility, via `Table.rename_column` before writing.
 
@@ -543,7 +580,7 @@ The Byte-by-byte Description table (§4) is the CDS one: the five fields, the By
 |  | CDS | MRT |
 | :---- | :---- | :---- |
 | Iteration factor in Format (`3I2`, an array of three integers) | allowed | not used; vectors are separate columns. **\[astropy\]** not supported |
-| Filler label `---` for bytes to skip (e.g. a `:` between hours and minutes) | allowed, may repeat | not used; unused bytes are simply not described |
+| Filler label `---` for bytes to skip (e.g. a `:` between hours and minutes) | allowed, may repeat | allowed: AAS `/mrt-labels/` defines the same filler label (printed there as `– –`, a typographic rendering of the dashes). The page does not say it may repeat, and states the label-uniqueness rule (§4.4.2) without an exception for it |
 | `!` NULL flag | defined | defined, not used in practice |
 | `?=-` dashed NULL | defined, common in older catalogues | tolerated on read, not written |
 | Out-of-range sentinels (`999.99`) as NULL | noted as a FORTRAN-user alternative | not used; NULL is blank |
@@ -592,7 +629,9 @@ These are the clarifications that the published standard does not state and that
 
 ---
 
-## 13\. Known defects and open questions
+## 13\. Known defects and open questions in the astropy implementation
+
+This section covers the astropy reader and writer only. Open questions about the specification itself are tracked as issues at [https\://github.com/taldcroft/aas-mrt-spec/issues](https://github.com/taldcroft/aas-mrt-spec/issues).
 
 Items 13.1–13.5 are defects in the \#20827 branch identified in review; this document specifies the intended behavior above and the defect here. Items 13.6–13.12 are open, except 13.10, which is resolved.
 
