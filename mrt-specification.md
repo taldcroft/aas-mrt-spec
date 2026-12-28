@@ -195,54 +195,56 @@ The filler label `---` is the one exception to the first-character rule. It mark
 
 4.4.3. Standard labels carry implied meaning and, for some, implied limit checks that the AAS checking software enforces. The complete list of pre-defined labels (AAS `/mrt-labels/`, "Predefined labels and their limit checks") is:
 
-| Label | Meaning | Implied limits |
-| :---- | :---- | :---- |
-| `RAh` | right ascension: hours | `[0,24[` |
-| `RAm` | right ascension: minutes | `[0,60[` |
-| `RAs` | right ascension: seconds | `[0,60[` |
-| `RAdeg` | right ascension in decimal degrees | `[0,360[` |
-| `RArad` | right ascension in radians | `[0,2{pi}[` |
-| `DE-` | sign of declination | `[+-]` |
-| `DEd` | declination: degrees (unsigned) | `[0,90]` |
-| `DEm` | declination: arcminutes | `[0,60[` |
-| `DEs` | declination: arcseconds | `[0,60[` |
-| `DEdeg` | declination in decimal degrees | `[-90,+90]` |
-| `DErad` | declination in radians | `[-{pi}/2,+{pi}/2]` |
-| `PosErr` | mean error of position | `>= 0` |
-| `dRA` | difference in right ascension | – |
-| `dDE` | difference in declination | – |
-| `oRA` | offset from a reference position in right ascension | – |
-| `oDE` | offset from a reference position in declination | – |
-| `ELON` | ecliptic longitude | `[0,360[` |
-| `ELAT` | ecliptic latitude | `[-90,+90]` |
-| `GLON` | galactic longitude | `[0,360[` |
-| `GLAT` | galactic latitude | `[-90,+90]` |
-| `Epoch` | epoch (`Ep-1900` for a year given as an offset from 1900) | – |
-| `plx` | parallax | – |
-| `pmRA` | proper motion in right ascension | – |
-| `pmDE` | proper motion in declination | – |
-| `pmX` | proper motion along direction `X` | – |
-| `Seq` | sequential number, e.g. to number objects | – |
-| `Name` | main name of an object or feature | – |
-| `Diam` | diameter | `>= 0` |
-| `MajDiam` | major diameter | `>= 0` |
-| `MinDiam` | minor diameter | `>= 0` |
-| `Axis` | half diameter | `>= 0` |
-| `MajAxis` | major half diameter | `>= 0` |
-| `MinAxis` | minor half diameter | `>= 0` |
-| `PA` | position angle, normally north through east | `[0,360[` |
-| `Rad` | radius | `>= 0` |
-| `HRV` | heliocentric radial velocity | – |
-| `RVel` | radial velocity | – |
-| `Sep` | separation, angular or linear | `>= 0` |
-| `SpType` | spectral type | – |
-| `MType` | morphological type | – |
-| `Vmag` | apparent magnitude in the V filter (lower-case `m`) | – |
-| `VMag` | absolute magnitude in the V filter (upper-case `M`) | – |
-| `Kmag` | apparent magnitude in the K filter; likewise for other filters | – |
-| `Sp+Index` | spectral index α, for S(ν) ∝ ν^α | – |
-| `Sp-Index` | spectral index α, for S(ν) ∝ ν^-α | – |
-| `Text` | free-format text, e.g. author or title lists | – |
+| Label | Meaning | Data type | Unit type | Implied limits |
+| :---- | :---- | :---- | :---- | :---- |
+| `RAh` | right ascension: hours | int |  | `[0,24[` |
+| `RAm` | right ascension: minutes | int |  | `[0,60[` |
+| `RAs` | right ascension: seconds | float |  | `[0,60[` |
+| `RAdeg` | right ascension in decimal degrees | float |  | `[0,360[` |
+| `RArad` | right ascension in radians | float |  | `[0,2{pi}[` |
+| `DE-` | sign of declination | string |  | `[+-]` |
+| `DEd` | declination: degrees (unsigned) | int |  | `[0,90]` |
+| `DEm` | declination: arcminutes | int |  | `[0,60[` |
+| `DEs` | declination: arcseconds | float |  | `[0,60[` |
+| `DEdeg` | declination in decimal degrees | float |  | `[-90,+90]` |
+| `DErad` | declination in radians | float |  | `[-{pi}/2,+{pi}/2]` |
+| `PosErr` | mean error of position | float | angle | `>= 0` |
+| `dRA` | difference in right ascension | float | angle | – |
+| `dDE` | difference in declination | float | angle | – |
+| `oRA` | offset from a reference position in right ascension | float | angle | – |
+| `oDE` | offset from a reference position in declination | float | angle | – |
+| `ELON` | ecliptic longitude | float | angle | `[0,360[` |
+| `ELAT` | ecliptic latitude | float | angle | `[-90,+90]` |
+| `GLON` | galactic longitude | float | angle | `[0,360[` |
+| `GLAT` | galactic latitude | float | angle | `[-90,+90]` |
+| `Epoch` | epoch (`Ep-1900` for a year given as an offset from 1900) | float | time | – |
+| `plx` | parallax | float | angle | – |
+| `pmRA` | proper motion in right ascension | float | angle / time | – |
+| `pmDE` | proper motion in declination | float | angle / time | – |
+| `pmX` | proper motion along direction `X` | float | angle / time | – |
+| `Seq` | sequential number, e.g. to number objects | int |  | – |
+| `Name` | main name of an object or feature | string |  | – |
+| `Diam` | diameter | float | angle or length | `>= 0` |
+| `MajDiam` | major diameter | float | angle or length | `>= 0` |
+| `MinDiam` | minor diameter | float | angle or length | `>= 0` |
+| `Axis` | half diameter | float | angle or length | `>= 0` |
+| `MajAxis` | major half diameter | float | angle or length | `>= 0` |
+| `MinAxis` | minor half diameter | float | angle or length | `>= 0` |
+| `PA` | position angle, normally north through east | float | angle | `[0,360[` |
+| `Rad` | radius | float | angle or length | `>= 0` |
+| `HRV` | heliocentric radial velocity | float | velocity | – |
+| `RVel` | radial velocity | float | velocity | – |
+| `Sep` | separation, angular or linear | float | angle or length | `>= 0` |
+| `SpType` | spectral type | string |  | – |
+| `MType` | morphological type | string |  | – |
+| `Vmag` | apparent magnitude in the V filter (lower-case `m`) | float | magnitude | – |
+| `VMag` | absolute magnitude in the V filter (upper-case `M`) | float | magnitude | – |
+| `Kmag` | apparent magnitude in the K filter; likewise for other filters | float | magnitude | – |
+| `Sp+Index` | spectral index α, for S(ν) ∝ ν^α | float |  | – |
+| `Sp-Index` | spectral index α, for S(ν) ∝ ν^-α | float |  | – |
+| `Text` | free-format text, e.g. author or title lists | string |  | – |
+
+The Data type and Unit type columns are not on the AAS page; they are this document's reading of each label. Data type is the basic type of the values: `int`, `float` or `string` (Formats `I`, `F`/`E` and `A`, §4.2). Unit type is the kind of physical quantity the Units field (§4.3) is expected to express. It is blank in two cases: the quantity has no unit (`Seq`, `Name`, `Sp+Index`), or the label itself fixes the unit (`RAh`, `RAdeg`, `DEm`, …). What the Units field should hold in the second case, the unit named by the label or `---`, is an open question; published tables and the astropy writer give the unit (`h`, `min`, `s`, `deg`, `arcmin`, `arcsec`; §7.3, §9). See [issue \#4](https://github.com/taldcroft/aas-mrt-spec/issues/4).
 
 In a limit, a bracket facing outward excludes the bound: `[0,24[` is 0 ≤ x \< 24. The AAS page prints the `GLAT` limit without its closing bracket; `[-90,+90]` is meant.
 
